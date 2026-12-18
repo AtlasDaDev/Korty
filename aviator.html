@@ -91,6 +91,8 @@ const K = 0.07;          // szorzó növekedési sebesség: m(t)=e^(K·t[mp]) �
 const CAP = 12;          // max zuhanási szorzó
 const GRACE = 1500;      // zuhanás után ennyit várunk a késő kiszállásokra (ms)
 const T_BET = 20000, T_REVEAL = 6000, T_DIST = 25000, T_RES = 60000, T_COUNT = 3000;   // T_RES: szünet két kör között (1 perc, skip-pel rövidíthető)
+const IDLE_MS = 15 * 60 * 1000;          // ennyi inaktivitás után bezár (és törlődik) a szoba
+const END_GRACE = 20000;                 // a host általi befejezés után ennyi ideig látszik még a végeredmény
 const MAX_STAKE_OPTIONS = [3, 5];
 const EMOJIS = ['😎','🤪','🥳','😈','🦄','🐸','🦊','🐼','🐙','🦖','🍕','🌶️','👽','🤡','🧙','🦸','🐯','🐵','🦁','🐧','🍺','🔥','💀','🎩'];
 
@@ -149,11 +151,13 @@ const Local = (() => {
     async update(p, m){ const t = load(); for (const [k, v] of Object.entries(m)) setAt(t, p + '/' + k, v); save(t); fire(); },
     onValue(p, cb){ const l = { path: p, cb, last: undefined }; listeners.add(l); setTimeout(() => { const v = getAt(load(), p); l.last = JSON.stringify(v); cb(v); }, 0); return () => listeners.delete(l); },
     presence(p){
+      let alive = true;
       this.set(p, true);
-      const off = () => { const t = load(); setAt(t, p, false); save(t); };
-      addEventListener('pagehide', off); addEventListener('beforeunload', off);
-      addEventListener('pageshow', () => this.set(p, true));
-      setInterval(() => { if (!document.hidden) this.set(p, true); }, 2000);   // demó: ha a pagehide tévesen lekapcsolna
+      const off = () => { if (!alive) return; const t = load(); setAt(t, p, false); save(t); };
+      const show = () => { if (alive) this.set(p, true); };
+      addEventListener('pagehide', off); addEventListener('beforeunload', off); addEventListener('pageshow', show);
+      const iv = setInterval(() => { if (!document.hidden) show(); }, 2000);   // demó: ha a pagehide tévesen lekapcsolna
+      return () => { alive = false; clearInterval(iv); removeEventListener('pagehide', off); removeEventListener('beforeunload', off); removeEventListener('pageshow', show); };
     }
   };
 })();
@@ -162,19 +166,22 @@ async function makeFirebase(cfg){
   const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
   const F = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js');
   const d = F.getDatabase(initializeApp(cfg));
-  let offset = 0;
-  F.onValue(F.ref(d, '.info/serverTimeOffset'), s => { offset = s.val() || 0; });
+  let offset = 0, ready = false;
+  F.onValue(F.ref(d, '.info/serverTimeOffset'), s => { offset = s.val() || 0; ready = true; });
   return {
     demo: false,
     now: () => Date.now() + offset,
+    isReady: () => ready,
     get: async p => (await F.get(F.ref(d, p))).val(),
     set: (p, v) => F.set(F.ref(d, p), v),
     update: (p, m) => F.update(F.ref(d, p), m),
     onValue: (p, cb) => F.onValue(F.ref(d, p), s => cb(s.val())),
     presence(p){
-      F.onValue(F.ref(d, '.info/connected'), s => {
-        if (s.val() === true){ const r = F.ref(d, p); F.onDisconnect(r).set(false).then(() => F.set(r, true)); }
+      const r = F.ref(d, p);
+      const unsub = F.onValue(F.ref(d, '.info/connected'), s => {
+        if (s.val() === true) F.onDisconnect(r).set(false).then(() => F.set(r, true));
       });
+      return () => { unsub(); F.onDisconnect(r).cancel(); };   // bezárt szoba után ne jöjjön létre szellem-adat
     }
   };
 }
@@ -188,10 +195,37 @@ const S = {
   cur: emptyCur(), curN: -1, curReady: false,
   crashM: null, crashFor: -1, computing: false,
   acted: new Set(), unsubs: [], curUnsub: null,
-  alloc: {}, allocFor: -1, sound: false, hostGoneSince: 0, shown: -1, screenKey: ''
+  alloc: {}, allocFor: -1, sound: false, hostGoneSince: 0, shown: -1, screenKey: '',
+  closed: null, hadMeta: false, lastPhase: '', lastTouch: 0, presOff: null, snap: null, warnShown: false, idleEnd: 0, enteredAt: 0
 };
 const R = p => `rooms/${S.room}/${p}`;
 const isHost = () => S.meta && S.meta.hostId === S.pid;
+const expired = m => !!(m && m.lastActive && DB.now() - m.lastActive > IDLE_MS);
+const closeRoomNow = code => DB.set('rooms/' + code, null);          // a szoba teljes törlése az adatbázisból
+function touch(force){                                                // "él még a szoba" jelzés (max. 15 mp-enként ír)
+  if (!S.room || S.closed || !S.meta) return;
+  const now = DB.now(); if (!force && now - S.lastTouch < 15000) return;
+  S.lastTouch = now; DB.set(R('meta/lastActive'), now);
+}
+function rankRows(){
+  const t = totals();
+  return Object.entries(S.players).map(([id, p]) => ({ id, name: p.name, emoji: p.emoji, v: t[id] || 0 })).sort((a, b) => b.v - a.v);
+}
+const hostedList = () => { try { return JSON.parse(localStorage.getItem('korty_hosted') || '[]'); } catch { return []; } };
+const rememberHosted = code => localStorage.setItem('korty_hosted', JSON.stringify([...hostedList().filter(x => x !== code), code].slice(-10)));
+async function sweepHosted(){            // a régebben ezen a telefonon indított, lejárt szobák takarítása
+  const keep = [];
+  for (const c of hostedList()){
+    if (c === S.room){ keep.push(c); continue; }
+    try {
+      const m = await DB.get(`rooms/${c}/meta`);
+      if (!m) continue;
+      if (expired(m)){ await closeRoomNow(c); continue; }
+      keep.push(c);
+    } catch { keep.push(c); }
+  }
+  localStorage.setItem('korty_hosted', JSON.stringify(keep));
+}
 const nm = pid => S.players[pid] ? S.players[pid].name : '???';
 const em = pid => S.players[pid] ? S.players[pid].emoji : '❔';
 let pendDirty = false;
@@ -215,7 +249,8 @@ async function createRoom(){
   for (let i = 0; i < 6; i++){
     const code = genCode();
     if (!(await DB.get(`rooms/${code}/meta`))){
-      await DB.set(`rooms/${code}`, { meta: { hostId: S.pid, createdAt: DB.now(), maxStake: 3 }, round: { n: 0, phase: 'lobby', phaseAt: DB.now() } });
+      await DB.set(`rooms/${code}`, { meta: { hostId: S.pid, createdAt: DB.now(), lastActive: DB.now(), maxStake: 3 }, round: { n: 0, phase: 'lobby', phaseAt: DB.now() } });
+      rememberHosted(code);
       return enter(code);
     }
   }
@@ -224,7 +259,10 @@ async function createRoom(){
 async function joinRoom(code){
   code = (code || '').toUpperCase().trim();
   if (code.length !== 4){ S.err = 'A szobakód 4 karakter.'; return dirty(); }
-  if (!(await DB.get(`rooms/${code}/meta`))){ S.err = 'Nincs ilyen szoba.'; return dirty(); }
+  const meta = await DB.get(`rooms/${code}/meta`);
+  if (!meta){ S.err = 'Nincs ilyen szoba.'; return dirty(); }
+  if (expired(meta)){ await closeRoomNow(code); S.err = 'A szoba lejárt (15 perc inaktivitás után bezárt).'; return dirty(); }
+  if ((await DB.get(`rooms/${code}/round/phase`)) === 'ended'){ S.err = 'Ez a játék már véget ért.'; return dirty(); }
   enter(code);
 }
 async function enter(code){
@@ -233,9 +271,11 @@ async function enter(code){
   localStorage.setItem('korty_profile', JSON.stringify({ name: S.name, emoji: S.emoji, pid: S.pid }));
   const old = await DB.get(R('players/' + S.pid));
   await DB.set(R('players/' + S.pid), { name: S.name, emoji: S.emoji, joinedAt: old?.joinedAt ?? DB.now(), online: true });
-  DB.presence(R(`players/${S.pid}/online`));
+  S.presOff = DB.presence(R(`players/${S.pid}/online`));
+  S.enteredAt = Date.now();
   history.replaceState(null, '', '?room=' + code);
   subscribe();
+  S.meta = await DB.get(R('meta')); touch(true);
   try { navigator.wakeLock?.request('screen').catch(() => {}); } catch {}
   document.addEventListener('visibilitychange', () => { if (!document.hidden) try { navigator.wakeLock?.request('screen').catch(() => {}); } catch {} });
   dirty();
@@ -243,19 +283,43 @@ async function enter(code){
 async function leave(){
   localStorage.removeItem('korty_last');
   S.unsubs.forEach(u => u()); S.curUnsub && S.curUnsub();
-  try { await Promise.race([DB.set(R(`players/${S.pid}/online`), false), new Promise(r => setTimeout(r, 800))]); } catch {}
+  if (!S.closed){
+    try {
+      const others = Object.entries(S.players).filter(([id, p]) => id !== S.pid && p.online !== false).length;   // ha én vagyok az utolsó, a szoba is törlődik
+      await Promise.race([others ? DB.set(R(`players/${S.pid}/online`), false) : closeRoomNow(S.room), new Promise(r => setTimeout(r, 800))]);
+    } catch {}
+  }
+  if (S.presOff) S.presOff();
   location.href = './';
 }
 function subscribe(){
   const on = (p, cb) => S.unsubs.push(DB.onValue(R(p), v => { cb(v); dirty(); }));
-  on('meta', v => S.meta = v);
+  on('meta', v => { if (v) S.hadMeta = true; else if (S.hadMeta && !S.closed) onClosed(); S.meta = v; });
   on('players', v => S.players = v || {});
   on('ledger', v => S.ledger = v || {});
   on('drunk', v => S.drunk = v || {});
   on('round', v => {
+    if (v) S.lastPhase = v.phase;
     S.round = v;
     if (v && v.n !== S.curN) subCur(v.n);
   });
+}
+function onClosed(){                        // a szobát törölték (host vége / inaktivitás)
+  S.closed = S.lastPhase === 'ended' ? 'host' : 'idle';
+  S.unsubs.forEach(u => u()); S.unsubs = []; if (S.curUnsub) S.curUnsub(); S.curUnsub = null;
+  if (S.presOff) S.presOff(); S.presOff = null;
+  localStorage.removeItem('korty_last');
+  localStorage.setItem('korty_hosted', JSON.stringify(hostedList().filter(x => x !== S.room)));
+  audio.stop(false); dirty();
+}
+function idleCheck(){
+  const m = S.meta; if (!m || !m.lastActive || S.closed) return;
+  if (DB.isReady && !DB.isReady()) return;               // amíg a szerveróra nem érkezett meg, nem döntünk
+  if (Date.now() - S.enteredAt < 5000) return;
+  const left = IDLE_MS - (DB.now() - m.lastActive);
+  S.idleEnd = m.lastActive + IDLE_MS;
+  if (left <= 0){ closeRoomNow(S.room); return; }
+  const w = left < 120000; if (w !== S.warnShown){ S.warnShown = w; dirty(); }
 }
 function subCur(n){
   S.curUnsub && S.curUnsub();
@@ -285,6 +349,7 @@ async function maybeCompute(){
 
 /* ---------- Játékos-akciók ---------- */
 async function placeBet(stake){
+  touch();
   const n = S.round.n;
   if (S.cur.bets[S.pid] || S.round.phase !== 'betting') return;
   audio.unlock();
@@ -308,6 +373,7 @@ function autoReveal(){
   }
 }
 function cashOut(){
+  touch();
   const r = S.round;
   if (!r || r.phase !== 'live' || !amPart() || S.crashM == null || S.cur.cash[S.pid]) return;
   const t = DB.now() - r.startAt;
@@ -317,6 +383,7 @@ function cashOut(){
   if (navigator.vibrate) navigator.vibrate(40);
 }
 function bumpAlloc(pid, d){
+  touch();
   const res = S.cur.results[S.pid]; if (!res) return;
   const used = Object.values(S.alloc).reduce((a, b) => a + b, 0);
   const cur = S.alloc[pid] || 0;
@@ -326,17 +393,20 @@ function bumpAlloc(pid, d){
   dirty();
 }
 function submitAlloc(){
+  touch();
   const r = S.round, to = {};
   for (const [k, v] of Object.entries(S.alloc)) if (v > 0) to[k] = v;
   S.cur.gifts[S.pid] = { to, done: true }; dirty();
   DB.set(R(`rounds/r${r.n}/gifts/${S.pid}`), { to, done: true });
 }
 function toggleSkip(){
+  touch();
   const n = S.round.n, on = !S.cur.skips[S.pid];
   S.cur.skips[S.pid] = on ? true : undefined; if (!on) delete S.cur.skips[S.pid]; dirty();
   DB.set(R(`rounds/r${n}/skips/${S.pid}`), on ? true : null);
 }
 function iDrank(){                       // egy nyomás = 1 feles
+  touch();
   const tot = totals()[S.pid] || 0, cur = S.drunk[S.pid] || 0;
   if (cur >= tot) return;
   S.drunk[S.pid] = cur + 1; dirty();
@@ -351,7 +421,7 @@ const roundUpd = o => { const m = {}; for (const [k, v] of Object.entries(o)) m[
 const afterRound = n => n % DRINK_EVERY === 0
   ? roundUpd({ phase: 'drink', phaseAt: DB.now(), dur: null })
   : roundUpd({ phase: 'results', phaseAt: DB.now(), dur: T_RES });
-async function hostStart(){ await newBetting(1); }
+async function hostStart(){ touch(true); await newBetting(1); }
 async function newBetting(n){
   await DB.set(R('round'), { n, phase: 'betting', phaseAt: DB.now(), dur: T_BET });
 }
@@ -386,6 +456,9 @@ async function hostTick(){
     const givers = Object.entries(S.cur.results).filter(([, x]) => x.give > 0).map(([id]) => id);
     const all = givers.every(id => S.cur.gifts[id]?.done);
     if (all || now >= r.phaseAt + r.dur) await act(finalizeDist);
+  }
+  else if (r.phase === 'ended'){
+    if (now >= r.phaseAt + END_GRACE) await act(() => closeRoomNow(S.room));
   }
   else if (r.phase === 'drink'){
     if (now >= r.phaseAt + 2500 && onlineIds().every(id => owedLeft(id) === 0)) await act(() => newBetting(r.n + 1));
@@ -444,10 +517,6 @@ async function finalizeDist(resArg){
   });
 }
 async function hostEnd(){ await DB.update(R(''), roundUpd({ phase: 'ended', phaseAt: DB.now() })); }
-async function hostReset(){
-  await DB.update(R(''), { ledger: null, drunk: null, rounds: null, round: { n: 0, phase: 'lobby', phaseAt: DB.now() } });
-  S.alloc = {};
-}
 function migrateHost(){
   const m = S.meta; if (!m || !S.round) return;
   const h = S.players[m.hostId];
@@ -483,6 +552,8 @@ const audio = (() => {
 
 /* ---------- Megjelenítés ---------- */
 function render(){
+  if (S.closed){ $('#top').innerHTML = ''; $('#screen').innerHTML = vClosed(); S.screenKey = 'closed'; bind(); return; }
+  if (S.room && S.meta && S.round) S.snap = rankRows();
   renderTop();
   const r = S.round, scr = $('#screen');
   let key, html = '';
@@ -514,9 +585,10 @@ function renderTop(){
     <div style="width:100%;display:flex;gap:8px;justify-content:flex-end;margin-top:2px">
       <button class="btn sm" id="snd" title="Hang">${S.sound ? '🔊' : '🔇'}</button>
       ${isHost() && S.round && !['lobby', 'ended'].includes(S.round.phase) ? '<button class="btn sm red" id="endg">🏁 Játék befejezése</button>' : ''}
-      <button class="btn sm" id="exit">🚪 Kilépés</button></div>`;
+      <button class="btn sm" id="exit">🚪 Kilépés</button></div>
+    ${S.warnShown ? `<div class="badge hot" style="width:100%;text-align:center;margin-top:4px">⚠️ Inaktivitás miatt a szoba <span data-cd data-end="${S.idleEnd}">2:00</span> múlva bezár – nyomj bármit!</div>` : ''}`;
   const d = $('#drank'); if (d) d.onclick = iDrank;
-  const eg = $('#endg'); if (eg) eg.onclick = () => { if (confirm('Biztosan befejezed a játékot mindenkinek?')) hostEnd(); };
+  const eg = $('#endg'); if (eg) eg.onclick = () => { if (confirm('Biztosan befejezed a játékot? A szoba bezárul és törlődik az adatbázisból.')) hostEnd(); };
   $('#exit').onclick = () => { if (confirm('Biztosan kilépsz a játékból?')) leave(); };
   $('#snd').onclick = () => { S.sound = !S.sound; if (S.sound) audio.unlock(); dirty(); };
 }
@@ -648,11 +720,19 @@ function skipBtn(r){
     <div class="center muted" style="font-size:13px;margin-top:6px">Ha a játékosok fele skippel, azonnal indul a következő kör.</div>`;
 }
 function vEnd(){
-  const t = totals(), rank = Object.keys(S.players).map(id => [id, t[id] || 0]).sort((a, b) => b[1] - a[1]);
+  const rows = rankRows();
   return `<div class="logo disp" style="font-size:44px">🏁 VÉGE</div>
-    <div class="card list">${rank.map(([id, v], i) => `<div class="lb"><span class="pos">${['🥇', '🥈', '🥉'][i] || (i + 1) + '.'}</span><span style="font-size:24px">${esc(em(id))}</span><span class="grow">${esc(nm(id))}</span><span class="disp">${v} 🥃</span></div>`).join('')}</div>
-    ${isHost() ? '<button class="btn green big" id="newgame">Új játék</button>' : '<div class="center disp">A host újraindíthatja…</div>'}
-    <button class="btn sm" id="leave" style="margin-top:14px">Kilépés</button>`;
+    <div class="card list">${rows.map((x, i) => `<div class="lb"><span class="pos">${['🥇', '🥈', '🥉'][i] || (i + 1) + '.'}</span><span style="font-size:24px">${esc(x.emoji)}</span><span class="grow">${esc(x.name)}</span><span class="disp">${x.v} 🥃</span></div>`).join('')}</div>
+    <div class="card orange center"><div class="disp blink" style="font-size:24px">🔒 A szoba <span data-cd data-end="${S.round.phaseAt + END_GRACE}">0:20</span> múlva bezár</div><div style="font-size:14px">A szoba adatai törlődnek az adatbázisból.</div></div>
+    <button class="btn" id="leave">🏠 Főoldal</button>`;
+}
+function vClosed(){
+  const rows = S.snap || [];
+  return `<div class="logo disp" style="font-size:44px">🔒 SZOBA BEZÁRT</div>
+    <div class="card center"><div class="disp" style="font-size:24px">${S.closed === 'host' ? 'A host befejezte a játékot.' : '15 perc inaktivitás miatt a szoba bezárt.'}</div>
+      <div style="font-size:14px;margin-top:4px">A szoba és minden adata törölve lett.</div></div>
+    ${rows.length ? `<div class="card list"><h3>Végeredmény – ki ivott legtöbbet</h3>${rows.map((x, i) => `<div class="lb"><span class="pos">${['🥇', '🥈', '🥉'][i] || (i + 1) + '.'}</span><span style="font-size:24px">${esc(x.emoji)}</span><span class="grow">${esc(x.name)}</span><span class="disp">${x.v} 🥃</span></div>`).join('')}</div>` : ''}
+    <button class="btn green big" id="home">🏠 Főoldal</button>`;
 }
 
 /* ---------- Eseménykötések ---------- */
@@ -663,7 +743,7 @@ function bind(){
   s.querySelectorAll('[data-ms]').forEach(b => b.onclick = () => DB.set(R('meta/maxStake'), +b.dataset.ms));
   s.querySelectorAll('.emojis [data-e]').forEach(b => b.onclick = () => { S.name = $('#name').value; S.emoji = b.dataset.e; dirty(); });
   const on = (id, fn) => { const e = $(id); if (e) e.onclick = fn; };
-  on('#skip', toggleSkip); on('#drink1', iDrank); on('#forcenext', () => newBetting(S.round.n + 1)); on('#start', hostStart); on('#alldone', submitAlloc); on('#newgame', hostReset); on('#leave', leave);
+  on('#home', () => { location.href = './'; }); on('#skip', toggleSkip); on('#drink1', iDrank); on('#forcenext', () => { touch(true); newBetting(S.round.n + 1); }); on('#start', hostStart); on('#alldone', submitAlloc); on('#leave', leave);
   on('#copy', () => { navigator.clipboard?.writeText(location.origin + location.pathname + '?room=' + S.room); });
   on('#new', () => { if (!takeProfile()) return; S.pid = S.pid || newPid(); createRoom(); });
   on('#joinb', () => { if (!takeProfile()) return; joinRoom($('#code').value); });
@@ -747,15 +827,26 @@ function loop(){
   if (S.round && S.round.phase === 'live') updateFlight();
   requestAnimationFrame(loop);
 }
-setInterval(() => { if (S.room){ hostTick(); maybeCompute(); autoReveal(); } }, 250);
+setInterval(() => { if (S.room && !S.closed){ idleCheck(); hostTick(); maybeCompute(); autoReveal(); } }, 250);
 
 (async function boot(){
   if (FIREBASE_CONFIG){ try { DB = await makeFirebase(FIREBASE_CONFIG); } catch (e){ console.error(e); S.err = 'Firebase hiba, demó módra váltottam.'; DB = Local; } }
+  // bezárt szoba után ne írhasson be semmit a kliens (különben szellem-adat maradna)
+  const _set = DB.set.bind(DB), _upd = DB.update.bind(DB), blocked = p => S.closed && S.room && p.startsWith('rooms/' + S.room);
+  DB.set = (p, v) => blocked(p) ? Promise.resolve() : _set(p, v);
+  DB.update = (p, m) => blocked(p) ? Promise.resolve() : _upd(p, m);
+  sweepHosted();
   const last = JSON.parse(localStorage.getItem('korty_last') || 'null'), prof = JSON.parse(localStorage.getItem('korty_profile') || 'null');
   const q = new URLSearchParams(location.search).get('room');
-  if (last && prof && (!q || q.toUpperCase() === last.room) && await DB.get(`rooms/${last.room}/players/${last.pid}`)){
-    S.pid = prof.pid; S.name = prof.name; S.emoji = prof.emoji; await enter(last.room);
-  } else render();
+  let entered = false;
+  if (last && prof && (!q || q.toUpperCase() === last.room)){
+    const m = await DB.get(`rooms/${last.room}/meta`);
+    if (m && expired(m)){ await closeRoomNow(last.room); localStorage.removeItem('korty_last'); }
+    else if (m && await DB.get(`rooms/${last.room}/players/${last.pid}`)){
+      S.pid = prof.pid; S.name = prof.name; S.emoji = prof.emoji; await enter(last.room); entered = true;
+    }
+  }
+  if (!entered) render();
   loop();
 })();
 </script>
