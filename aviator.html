@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>KORTY – Repülő</title>
+<title>KORTY – Aviator</title>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
 /* ===== PARTY POP téma – ide írd át a színeket / betűt, ha a végleges look más ===== */
@@ -67,7 +67,7 @@ a{color:inherit}
 
 <script type="module">
 /* =====================================================================
-   KORTY – Repülő (Aviator-stílusú ivós játékmód, többtelefonos)
+   KORTY – Aviator (Aviator-stílusú ivós játékmód, többtelefonos)
    ---------------------------------------------------------------------
    1) Firebase nélkül DEMÓ módban fut (több böngészőfül = több telefon).
    2) Éles használathoz töltsd ki a FIREBASE_CONFIG-ot lent.
@@ -84,10 +84,10 @@ const FIREBASE_CONFIG = {
 */
 
 /* ---------- Játékszabályok ---------- */
-const K = 0.12;          // szorzó növekedési sebesség: m(t)=e^(K·t[mp])
+const K = 0.07;          // szorzó növekedési sebesség: m(t)=e^(K·t[mp]) – kisebb = lassabb játék (2× ≈ 10 mp, 10× ≈ 33 mp, 20× ≈ 43 mp)
 const CAP = 20;          // max zuhanási szorzó
 const GRACE = 1500;      // zuhanás után ennyit várunk a késő kiszállásokra (ms)
-const T_BET = 15000, T_REVEAL = 6000, T_DIST = 20000, T_RES = 9000, T_COUNT = 3000;
+const T_BET = 20000, T_REVEAL = 6000, T_DIST = 25000, T_RES = 60000, T_COUNT = 3000;   // T_RES: szünet két kör között (1 perc, skip-pel rövidíthető)
 const MAX_STAKE_OPTIONS = [3, 5];
 const EMOJIS = ['😎','🤪','🥳','😈','🦄','🐸','🦊','🐼','🐙','🦖','🍕','🌶️','👽','🤡','🧙','🦸','🐯','🐵','🦁','🐧','🍺','🔥','💀','🎩'];
 
@@ -165,7 +165,7 @@ async function makeFirebase(cfg){
 let DB = Local;
 
 /* ---------- Állapot ---------- */
-const emptyCur = () => ({ bets: {}, seeds: {}, cash: {}, gifts: {}, results: {}, final: {}, crash: null });
+const emptyCur = () => ({ bets: {}, seeds: {}, cash: {}, gifts: {}, results: {}, final: {}, skips: {}, crash: null });
 const S = {
   room: null, pid: null, name: '', emoji: '', err: '',
   meta: null, players: {}, round: null, ledger: {}, drunk: {},
@@ -315,6 +315,11 @@ function submitAlloc(){
   S.cur.gifts[S.pid] = { to, done: true }; dirty();
   DB.set(R(`rounds/r${r.n}/gifts/${S.pid}`), { to, done: true });
 }
+function toggleSkip(){
+  const n = S.round.n, on = !S.cur.skips[S.pid];
+  S.cur.skips[S.pid] = on ? true : undefined; if (!on) delete S.cur.skips[S.pid]; dirty();
+  DB.set(R(`rounds/r${n}/skips/${S.pid}`), on ? true : null);
+}
 const iDrank = () => DB.set(R('drunk/' + S.pid), totals()[S.pid] || 0);
 
 /* ---------- Host: a kör léptetése ---------- */
@@ -356,7 +361,8 @@ async function hostTick(){
     if (all || now >= r.phaseAt + r.dur) await act(finalizeDist);
   }
   else if (r.phase === 'results'){
-    if (now >= r.phaseAt + r.dur) await act(() => newBetting(r.n + 1));
+    const on = onlineIds(), skipN = on.filter(id => S.cur.skips[id]).length;
+    if (now >= r.phaseAt + r.dur || (on.length && skipN * 2 >= on.length)) await act(() => newBetting(r.n + 1));
   }
 }
 async function emptyRound(){
@@ -483,7 +489,7 @@ function vJoin(){
   const q = new URLSearchParams(location.search).get('room') || '';
   const em0 = S.emoji || prof.emoji || EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
   S.emoji = em0; S.name = S.name || prof.name || '';
-  return `<div class="logo disp">KORTY<br>✈️ REPÜLŐ</div>
+  return `<div class="logo disp">KORTY<br>✈️ AVIATOR</div>
   <div class="card tilt1"><h3>Ki vagy te?</h3>
     <input type="text" id="name" maxlength="14" placeholder="Becenév" value="${esc(S.name)}" style="margin:8px 0">
     <div class="emojis">${EMOJIS.map(e => `<button data-e="${e}" class="${e === S.emoji ? 'sel' : ''}">${e}</button>`).join('')}</div>
@@ -579,7 +585,13 @@ function vRes(){
     <div class="card"><h3>Kör</h3>${Object.entries(res).map(([id, x]) => `<div class="lb"><span style="font-size:24px">${esc(em(id))}</span><span class="grow">${esc(nm(id))}</span>
       <span>${x.cashed ? `✈️ ${fmtM(x.m)} · osztott ${x.give}` : `💥 bent · iszik ${x.owe}`}</span></div>`).join('')}</div>
     <div class="card list"><h3>Ranglista – ki ivott legtöbbet</h3>${rank.map(([id, v], i) => `<div class="lb"><span class="pos">${i + 1}.</span><span style="font-size:24px">${esc(em(id))}</span><span class="grow">${esc(nm(id))}</span><span class="disp">${v} 🍺</span></div>`).join('')}</div>
-    ${isHost() ? '<button class="btn sm" id="endgame">🏁 Játék vége</button>' : ''}`;
+    ${skipBtn(r)}
+    ${isHost() ? '<button class="btn sm" id="endgame" style="margin-top:10px">🏁 Játék vége</button>' : ''}`;
+}
+function skipBtn(r){
+  const on = onlineIds(), need = Math.ceil(on.length / 2), got = on.filter(id => S.cur.skips[id]).length, mine = !!S.cur.skips[S.pid];
+  return `<button class="btn ${mine ? 'green' : 'blue'}" id="skip">${mine ? '✔ Skip leadva' : '⏭ Skip – mehet a következő kör'} (${got}/${need})</button>
+    <div class="center muted" style="font-size:13px;margin-top:6px">Ha a játékosok fele skippel, azonnal indul a következő kör.</div>`;
 }
 function vEnd(){
   const t = totals(), rank = Object.keys(S.players).map(id => [id, t[id] || 0]).sort((a, b) => b[1] - a[1]);
@@ -597,7 +609,7 @@ function bind(){
   s.querySelectorAll('[data-ms]').forEach(b => b.onclick = () => DB.set(R('meta/maxStake'), +b.dataset.ms));
   s.querySelectorAll('.emojis [data-e]').forEach(b => b.onclick = () => { S.name = $('#name').value; S.emoji = b.dataset.e; dirty(); });
   const on = (id, fn) => { const e = $(id); if (e) e.onclick = fn; };
-  on('#start', hostStart); on('#alldone', submitAlloc); on('#endgame', hostEnd); on('#newgame', hostReset); on('#leave', leave);
+  on('#skip', toggleSkip); on('#start', hostStart); on('#alldone', submitAlloc); on('#endgame', hostEnd); on('#newgame', hostReset); on('#leave', leave);
   on('#copy', () => { navigator.clipboard?.writeText(location.origin + location.pathname + '?room=' + S.room); });
   on('#new', () => { if (!takeProfile()) return; S.pid = S.pid || newPid(); createRoom(); });
   on('#joinb', () => { if (!takeProfile()) return; joinRoom($('#code').value); });
