@@ -87,8 +87,8 @@ const FIREBASE_CONFIG = {
 */
 
 /* ---------- Játékszabályok ---------- */
-const K = 0.07;          // szorzó növekedési sebesség: m(t)=e^(K·t[mp]) – kisebb = lassabb játék (2× ≈ 10 mp, 10× ≈ 33 mp, 20× ≈ 43 mp)
-const CAP = 20;          // max zuhanási szorzó
+const K = 0.07;          // szorzó növekedési sebesség: m(t)=e^(K·t[mp]) – kisebb = lassabb játék (2× ≈ 10 mp, 5× ≈ 23 mp, 12× ≈ 35 mp)
+const CAP = 12;          // max zuhanási szorzó
 const GRACE = 1500;      // zuhanás után ennyit várunk a késő kiszállásokra (ms)
 const T_BET = 20000, T_REVEAL = 6000, T_DIST = 25000, T_RES = 60000, T_COUNT = 3000;   // T_RES: szünet két kör között (1 perc, skip-pel rövidíthető)
 const MAX_STAKE_OPTIONS = [3, 5];
@@ -99,11 +99,22 @@ const timeFor = m => Math.log(m) / K * 1000;
 const floor2 = m => Math.floor(m * 100) / 100;
 const fmtM = m => floor2(m).toFixed(2) + '×';
 const giveFor = (stake, m) => Math.max(0, Math.round(stake * (floor2(m) - 1)));
-const EDGE = 0.94, SHAPE = 1.25;         // P(zuhanás ≥ x) = EDGE / x^SHAPE  (nagyobb SHAPE = gyakoribb korai zuhanás)
+// Zuhanási eloszlás: [szorzó, esély hogy EZT ELÉRI vagy fölé megy]. Köztük log-lineáris átmenet.
+// Most: ~7% azonnal zuhan, ~64% 2× előtt, ~3,5% jut 5× fölé, 12× a plafon.
+const CRASH_KNOTS = [[1, 0.93], [1.5, 0.60], [2, 0.36], [3, 0.15], [5, 0.035], [8, 0.008], [12, 0.001]];
 function crashFromHash(hex){
-  const u = parseInt(hex.slice(0, 13), 16) / 2 ** 52;
-  const x = Math.pow(EDGE / (1 - u), 1 / SHAPE);
-  return Math.min(CAP, Math.max(1, Math.floor(x * 100) / 100));
+  const s = 1 - parseInt(hex.slice(0, 13), 16) / 2 ** 52;         // 0..1 véletlen (túlélési esély)
+  const K0 = CRASH_KNOTS, last = K0[K0.length - 1];
+  if (s >= K0[0][1]) return 1;
+  if (s <= last[1]) return CAP;
+  for (let i = 0; i < K0.length - 1; i++){
+    const [x0, s0] = K0[i], [x1, s1] = K0[i + 1];
+    if (s <= s0 && s >= s1){
+      const t = (Math.log(s0) - Math.log(s)) / (Math.log(s0) - Math.log(s1));
+      return Math.min(CAP, Math.max(1, Math.floor((x0 + t * (x1 - x0)) * 100) / 100));
+    }
+  }
+  return CAP;
 }
 async function sha(s){
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
