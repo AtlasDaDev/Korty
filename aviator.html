@@ -33,7 +33,7 @@ input.code{text-transform:uppercase;letter-spacing:6px;text-align:center}
 .emojis{display:flex;gap:8px;overflow-x:auto;padding:6px 2px}
 .emojis button{font-size:28px;border:var(--b) solid var(--ink);border-radius:14px;background:#fff;padding:4px 8px;cursor:pointer;flex:none}
 .emojis button.sel{background:var(--pink);transform:rotate(-6deg)}
-#top{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0 2px}
+#top{flex-wrap:wrap;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0 2px}
 .badge{font-family:var(--font-display);background:#fff;border:var(--b) solid var(--ink);border-radius:999px;padding:4px 12px;font-size:16px;box-shadow:2px 2px 0 var(--ink)}
 .badge.hot{background:var(--red);color:#fff;animation:pulse 1s infinite}
 @keyframes pulse{50%{transform:scale(1.07)}}
@@ -49,6 +49,9 @@ input.code{text-transform:uppercase;letter-spacing:6px;text-align:center}
 .mult.crash{color:var(--red);animation:shake .5s}
 .sky{flex:1;min-height:220px;border:var(--b) solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);margin:10px 0;background:repeating-conic-gradient(from 0deg at 50% 100%,#8fd3ff 0 10deg,#b8e4ff 10deg 20deg);position:relative;overflow:hidden}
 .sky canvas{position:absolute;inset:0;width:100%;height:100%}
+@keyframes blink{50%{opacity:.15}}
+.blink{animation:blink 1s steps(2,start) infinite}
+.late{color:var(--red)}
 .shake{animation:shake .5s}
 @keyframes shake{20%{transform:translate(-8px,4px)}40%{transform:translate(8px,-4px)}60%{transform:translate(-6px,-3px)}80%{transform:translate(6px,3px)}}
 .step{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:2px dashed rgba(0,0,0,.2)}
@@ -96,9 +99,11 @@ const timeFor = m => Math.log(m) / K * 1000;
 const floor2 = m => Math.floor(m * 100) / 100;
 const fmtM = m => floor2(m).toFixed(2) + '×';
 const giveFor = (stake, m) => Math.max(0, Math.round(stake * (floor2(m) - 1)));
-function crashFromHash(hex){            // P(zuhanás ≥ x) = 0.96 / x
+const EDGE = 0.94, SHAPE = 1.25;         // P(zuhanás ≥ x) = EDGE / x^SHAPE  (nagyobb SHAPE = gyakoribb korai zuhanás)
+function crashFromHash(hex){
   const u = parseInt(hex.slice(0, 13), 16) / 2 ** 52;
-  return Math.min(CAP, Math.max(1, Math.floor(96 / (1 - u)) / 100));
+  const x = Math.pow(EDGE / (1 - u), 1 / SHAPE);
+  return Math.min(CAP, Math.max(1, Math.floor(x * 100) / 100));
 }
 async function sha(s){
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
@@ -224,10 +229,10 @@ async function enter(code){
   document.addEventListener('visibilitychange', () => { if (!document.hidden) try { navigator.wakeLock?.request('screen').catch(() => {}); } catch {} });
   dirty();
 }
-function leave(){
+async function leave(){
   localStorage.removeItem('korty_last');
   S.unsubs.forEach(u => u()); S.curUnsub && S.curUnsub();
-  DB.set(R(`players/${S.pid}/online`), false);
+  try { await Promise.race([DB.set(R(`players/${S.pid}/online`), false), new Promise(r => setTimeout(r, 800))]); } catch {}
   location.href = location.pathname;
 }
 function subscribe(){
@@ -495,8 +500,13 @@ function renderTop(){
   t.innerHTML = `<span class="badge">🛫 ${S.room}</span>
     <span class="badge ${p ? 'hot' : ''}" id="pend">🥃 Inni kell: ${p}</span>
     ${p ? '<button class="btn sm green" id="drank">Ittam −1</button>' : ''}
-    <button class="btn sm" id="snd" title="Hang">${S.sound ? '🔊' : '🔇'}</button>`;
+    <div style="width:100%;display:flex;gap:8px;justify-content:flex-end;margin-top:2px">
+      <button class="btn sm" id="snd" title="Hang">${S.sound ? '🔊' : '🔇'}</button>
+      ${isHost() && S.round && !['lobby', 'ended'].includes(S.round.phase) ? '<button class="btn sm red" id="endg">🏁 Játék befejezése</button>' : ''}
+      <button class="btn sm" id="exit">🚪 Kilépés</button></div>`;
   const d = $('#drank'); if (d) d.onclick = iDrank;
+  const eg = $('#endg'); if (eg) eg.onclick = () => { if (confirm('Biztosan befejezed a játékot mindenkinek?')) hostEnd(); };
+  $('#exit').onclick = () => { if (confirm('Biztosan kilépsz a játékból?')) leave(); };
   $('#snd').onclick = () => { S.sound = !S.sound; if (S.sound) audio.unlock(); dirty(); };
 }
 
@@ -596,13 +606,14 @@ function vRes(){
   const mineTotal = L.owe + L.recv;
   return `<div class="card red center tilt1"><div class="disp" style="font-size:34px">💥 ${r.n}. KÖR – zuhanás: ${fmtM(S.cur.crash ?? 1)}</div>
     <div class="tbar"><i data-timer data-end="${r.phaseAt + r.dur}" data-dur="${r.dur}"></i></div></div>
+    <div class="card pink center"><div class="disp blink" style="font-size:30px">⏱ <span data-cd data-end="${r.phaseAt + r.dur}">1:00</span> perced maradt inni!</div></div>
     <div class="card ${mineTotal ? 'orange' : 'green'} center"><div class="disp" style="font-size:40px">${mineTotal ? `🥃 Neked ${mineTotal} feles` : '✅ Most nem iszol'}</div>
       <div style="font-size:15px">${L.owe ? `tét: ${L.owe}` : ''}${L.owe && L.recv ? ' + ' : ''}${L.recv ? `kapott: ${L.recv}${gotFrom ? ' – ' + gotFrom : ''}` : ''}${L.gave ? `<br>kiosztottál: ${L.gave}` : ''}</div></div>
     <div class="card"><h3>Kör</h3>${Object.entries(res).map(([id, x]) => `<div class="lb"><span style="font-size:24px">${esc(em(id))}</span><span class="grow">${esc(nm(id))}</span>
       <span>${x.cashed ? `✈️ ${fmtM(x.m)} · osztott ${x.give}` : `💥 bent · iszik ${x.owe}`}</span></div>`).join('')}</div>
     <div class="card list"><h3>Ranglista – ki ivott legtöbbet</h3>${rank.map(([id, v], i) => `<div class="lb"><span class="pos">${i + 1}.</span><span style="font-size:24px">${esc(em(id))}</span><span class="grow">${esc(nm(id))}</span><span class="disp">${v} 🥃</span></div>`).join('')}</div>
     ${skipBtn(r)}
-    ${isHost() ? '<button class="btn sm" id="endgame" style="margin-top:10px">🏁 Játék vége</button>' : ''}`;
+`;
 }
 function vDrink(){
   const r = S.round, t = totals();
@@ -640,7 +651,7 @@ function bind(){
   s.querySelectorAll('[data-ms]').forEach(b => b.onclick = () => DB.set(R('meta/maxStake'), +b.dataset.ms));
   s.querySelectorAll('.emojis [data-e]').forEach(b => b.onclick = () => { S.name = $('#name').value; S.emoji = b.dataset.e; dirty(); });
   const on = (id, fn) => { const e = $(id); if (e) e.onclick = fn; };
-  on('#skip', toggleSkip); on('#drink1', iDrank); on('#forcenext', () => newBetting(S.round.n + 1)); on('#start', hostStart); on('#alldone', submitAlloc); on('#endgame', hostEnd); on('#newgame', hostReset); on('#leave', leave);
+  on('#skip', toggleSkip); on('#drink1', iDrank); on('#forcenext', () => newBetting(S.round.n + 1)); on('#start', hostStart); on('#alldone', submitAlloc); on('#newgame', hostReset); on('#leave', leave);
   on('#copy', () => { navigator.clipboard?.writeText(location.origin + location.pathname + '?room=' + S.room); });
   on('#new', () => { if (!takeProfile()) return; S.pid = S.pid || newPid(); createRoom(); });
   on('#joinb', () => { if (!takeProfile()) return; joinRoom($('#code').value); });
@@ -715,6 +726,11 @@ function loop(){
   document.querySelectorAll('[data-timer]').forEach(e => {
     const end = +e.dataset.end, dur = +e.dataset.dur, left = Math.max(0, end - DB.now());
     e.style.width = (left / dur * 100) + '%';
+  });
+  document.querySelectorAll('[data-cd]').forEach(e => {
+    const sec = Math.ceil(Math.max(0, +e.dataset.end - DB.now()) / 1000);
+    e.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+    e.parentElement.classList.toggle('late', sec <= 10);
   });
   if (S.round && S.round.phase === 'live') updateFlight();
   requestAnimationFrame(loop);
