@@ -320,10 +320,21 @@ function toggleSkip(){
   S.cur.skips[S.pid] = on ? true : undefined; if (!on) delete S.cur.skips[S.pid]; dirty();
   DB.set(R(`rounds/r${n}/skips/${S.pid}`), on ? true : null);
 }
-const iDrank = () => DB.set(R('drunk/' + S.pid), totals()[S.pid] || 0);
+function iDrank(){                       // egy nyomás = 1 feles
+  const tot = totals()[S.pid] || 0, cur = S.drunk[S.pid] || 0;
+  if (cur >= tot) return;
+  S.drunk[S.pid] = cur + 1; dirty();
+  DB.set(R('drunk/' + S.pid), cur + 1);
+  if (navigator.vibrate) navigator.vibrate(30);
+}
+const owedLeft = id => Math.max(0, (totals()[id] || 0) - (S.drunk[id] || 0));
 
 /* ---------- Host: a kör léptetése ---------- */
+const DRINK_EVERY = 3;                   // minden 3. kör után ivó kör
 const roundUpd = o => { const m = {}; for (const [k, v] of Object.entries(o)) m['round/' + k] = v; return m; };
+const afterRound = n => n % DRINK_EVERY === 0
+  ? roundUpd({ phase: 'drink', phaseAt: DB.now(), dur: null })
+  : roundUpd({ phase: 'results', phaseAt: DB.now(), dur: T_RES });
 async function hostStart(){ await newBetting(1); }
 async function newBetting(n){
   await DB.set(R('round'), { n, phase: 'betting', phaseAt: DB.now(), dur: T_BET });
@@ -360,13 +371,17 @@ async function hostTick(){
     const all = givers.every(id => S.cur.gifts[id]?.done);
     if (all || now >= r.phaseAt + r.dur) await act(finalizeDist);
   }
+  else if (r.phase === 'drink'){
+    if (now >= r.phaseAt + 2500 && onlineIds().every(id => owedLeft(id) === 0)) await act(() => newBetting(r.n + 1));
+  }
   else if (r.phase === 'results'){
     const on = onlineIds(), skipN = on.filter(id => S.cur.skips[id]).length;
     if (now >= r.phaseAt + r.dur || (on.length && skipN * 2 >= on.length)) await act(() => newBetting(r.n + 1));
   }
 }
 async function emptyRound(){
-  await DB.update(R(''), { ...roundUpd({ phase: 'results', phaseAt: DB.now(), dur: 5000, participants: null, startAt: null }), ['rounds/r' + S.round.n + '/empty']: true });
+  const n = S.round.n, nx = n % DRINK_EVERY === 0 ? { phase: 'drink', phaseAt: DB.now(), dur: null } : { phase: 'results', phaseAt: DB.now(), dur: 5000 };
+  await DB.update(R(''), { ...roundUpd({ ...nx, participants: null, startAt: null }), ['rounds/r' + n + '/empty']: true });
 }
 async function finishFlight(){
   const r = S.round, ct = timeFor(S.crashM), res = {};
@@ -409,7 +424,7 @@ async function finalizeDist(resArg){
   await DB.update(R(''), {
     ['ledger/r' + r.n]: Object.keys(ledger).length ? ledger : null,
     ['rounds/r' + r.n + '/final']: final,
-    ...roundUpd({ phase: 'results', phaseAt: DB.now(), dur: T_RES })
+    ...afterRound(r.n)
   });
 }
 async function hostEnd(){ await DB.update(R(''), roundUpd({ phase: 'ended', phaseAt: DB.now() })); }
@@ -462,6 +477,7 @@ function render(){
   else if (r.phase === 'reveal'){ key = 'reveal'; html = vReveal(); }
   else if (r.phase === 'live'){ key = 'flight' + r.n; }
   else if (r.phase === 'distribute'){ key = 'dist'; html = vDist(); }
+  else if (r.phase === 'drink'){ key = 'drink'; html = vDrink(); }
   else if (r.phase === 'results'){ key = 'res'; html = vRes(); }
   else if (r.phase === 'ended'){ key = 'end'; html = vEnd(); }
   if (key.startsWith('flight')){
@@ -477,8 +493,8 @@ function renderTop(){
   if (!S.room){ t.innerHTML = DB.demo ? '<div class="demo grow">DEMÓ MÓD – több böngészőfülön próbálhatod ki (Firebase nincs beállítva)</div>' : ''; return; }
   const p = pending();
   t.innerHTML = `<span class="badge">🛫 ${S.room}</span>
-    <span class="badge ${p ? 'hot' : ''}" id="pend">🍺 Inni kell: ${p}</span>
-    ${p ? '<button class="btn sm green" id="drank">Ittam ✔</button>' : ''}
+    <span class="badge ${p ? 'hot' : ''}" id="pend">🥃 Inni kell: ${p}</span>
+    ${p ? '<button class="btn sm green" id="drank">Ittam −1</button>' : ''}
     <button class="btn sm" id="snd" title="Hang">${S.sound ? '🔊' : '🔇'}</button>`;
   const d = $('#drank'); if (d) d.onclick = iDrank;
   $('#snd').onclick = () => { S.sound = !S.sound; if (S.sound) audio.unlock(); dirty(); };
@@ -512,7 +528,7 @@ function vLobby(){
     ${ps.map(([id, p]) => `<span class="chip ${p.online === false ? 'off' : ''}"><span class="e">${esc(p.emoji)}</span>${esc(p.name)}${id === S.meta.hostId ? ' 👑' : ''}</span>`).join('')}
   </div></div>
   ${host ? `<div class="card"><div class="row"><span class="grow">Max tét / kör</span>
-      ${MAX_STAKE_OPTIONS.map(v => `<button class="btn sm ${S.meta.maxStake === v ? 'pink' : ''}" data-ms="${v}">${v} korty</button>`).join('')}</div></div>
+      ${MAX_STAKE_OPTIONS.map(v => `<button class="btn sm ${S.meta.maxStake === v ? 'pink' : ''}" data-ms="${v}">${v} feles</button>`).join('')}</div></div>
     <button class="btn green big" id="start">🚀 Indítás</button>`
   : '<div class="card center disp">Várunk a hostra… 👑</div>'}
   <button class="btn sm" id="leave" style="margin-top:14px">Kilépés</button>`;
@@ -522,10 +538,10 @@ function vBet(){
   const r = S.round, b = myBet(), max = S.meta.maxStake || 3;
   const online = onlineIds(), betN = online.filter(id => S.cur.bets[id]).length;
   let mid;
-  if (b) mid = `<div class="card green center"><div class="disp" style="font-size:34px">${b.stake > 0 ? `🔒 Tét: ${b.stake} korty` : '😴 Kihagyod ezt a kört'}</div><div>A többiekre várunk…</div></div>`;
+  if (b) mid = `<div class="card green center"><div class="disp" style="font-size:34px">${b.stake > 0 ? `🔒 Tét: ${b.stake} feles` : '😴 Kihagyod ezt a kört'}</div><div>A többiekre várunk…</div></div>`;
   else mid = `<div class="card"><h3 class="center">Mennyit kockáztatsz?</h3>
     <div class="muted center" style="font-size:14px">Ha zuhanás előtt kiszállsz: osztasz. Ha nem: a tétedet iszod.</div>
-    <div class="stakes">${Array.from({ length: max }, (_, i) => `<button class="btn ${['green', 'blue', 'pink', 'red', 'green'][i % 5]}" data-stake="${i + 1}">${i + 1}<small>korty</small></button>`).join('')}</div>
+    <div class="stakes">${Array.from({ length: max }, (_, i) => `<button class="btn ${['green', 'blue', 'pink', 'red', 'green'][i % 5]}" data-stake="${i + 1}">${i + 1}<small>feles</small></button>`).join('')}</div>
     <button class="btn" data-stake="0">Kihagyom a kört</button></div>`;
   return `<div class="card pink center tilt1"><div class="disp" style="font-size:30px">${r.n}. KÖR – TÉTEK</div>
     <div class="tbar"><i data-timer data-end="${r.phaseAt + r.dur}" data-dur="${r.dur}"></i></div></div>
@@ -565,7 +581,7 @@ function vDist(){
   } else if (mine && mine.give > 0){
     body = `<div class="card green center"><div class="disp" style="font-size:26px">Kiosztottad! ✔</div></div>`;
   } else if (mine && !mine.cashed){
-    body = `<div class="card red center"><div class="disp" style="font-size:28px">Bent maradtál 😬<br>Inni kell: ${mine.owe} korty</div></div>`;
+    body = `<div class="card red center"><div class="disp" style="font-size:28px">Bent maradtál 😬<br>Inni kell: ${mine.owe} feles</div></div>`;
   } else {
     body = `<div class="card center"><div class="disp" style="font-size:24px">Mások osztanak… 👀</div></div>`;
   }
@@ -580,13 +596,28 @@ function vRes(){
   const mineTotal = L.owe + L.recv;
   return `<div class="card red center tilt1"><div class="disp" style="font-size:34px">💥 ${r.n}. KÖR – zuhanás: ${fmtM(S.cur.crash ?? 1)}</div>
     <div class="tbar"><i data-timer data-end="${r.phaseAt + r.dur}" data-dur="${r.dur}"></i></div></div>
-    <div class="card ${mineTotal ? 'orange' : 'green'} center"><div class="disp" style="font-size:40px">${mineTotal ? `🍺 Neked ${mineTotal} korty` : '✅ Most nem iszol'}</div>
+    <div class="card ${mineTotal ? 'orange' : 'green'} center"><div class="disp" style="font-size:40px">${mineTotal ? `🥃 Neked ${mineTotal} feles` : '✅ Most nem iszol'}</div>
       <div style="font-size:15px">${L.owe ? `tét: ${L.owe}` : ''}${L.owe && L.recv ? ' + ' : ''}${L.recv ? `kapott: ${L.recv}${gotFrom ? ' – ' + gotFrom : ''}` : ''}${L.gave ? `<br>kiosztottál: ${L.gave}` : ''}</div></div>
     <div class="card"><h3>Kör</h3>${Object.entries(res).map(([id, x]) => `<div class="lb"><span style="font-size:24px">${esc(em(id))}</span><span class="grow">${esc(nm(id))}</span>
       <span>${x.cashed ? `✈️ ${fmtM(x.m)} · osztott ${x.give}` : `💥 bent · iszik ${x.owe}`}</span></div>`).join('')}</div>
-    <div class="card list"><h3>Ranglista – ki ivott legtöbbet</h3>${rank.map(([id, v], i) => `<div class="lb"><span class="pos">${i + 1}.</span><span style="font-size:24px">${esc(em(id))}</span><span class="grow">${esc(nm(id))}</span><span class="disp">${v} 🍺</span></div>`).join('')}</div>
+    <div class="card list"><h3>Ranglista – ki ivott legtöbbet</h3>${rank.map(([id, v], i) => `<div class="lb"><span class="pos">${i + 1}.</span><span style="font-size:24px">${esc(em(id))}</span><span class="grow">${esc(nm(id))}</span><span class="disp">${v} 🥃</span></div>`).join('')}</div>
     ${skipBtn(r)}
     ${isHost() ? '<button class="btn sm" id="endgame" style="margin-top:10px">🏁 Játék vége</button>' : ''}`;
+}
+function vDrink(){
+  const r = S.round, t = totals();
+  const rows = Object.keys(S.players).map(id => ({ id, tot: t[id] || 0, left: owedLeft(id) }))
+    .map(x => ({ ...x, dr: x.tot - x.left })).sort((a, b) => b.left - a.left || b.tot - a.tot);
+  const waiting = onlineIds().filter(id => owedLeft(id) > 0).length, mine = owedLeft(S.pid);
+  return `<div class="card orange center tilt1"><div class="disp" style="font-size:36px">🥃 IVÓ KÖR</div>
+      <div>${r.n}. kör után mindenki megissza, amivel tartozik. Utána megy tovább a játék.</div></div>
+    <div class="card list">${rows.map(x => `<div class="lb"><span style="font-size:26px">${esc(em(x.id))}</span>
+      <span class="grow">${esc(nm(x.id))}${S.players[x.id].online === false ? ' 💤' : ''}${x.id === S.pid ? ' (te)' : ''}</span>
+      <span class="muted">${x.dr}/${x.tot}</span>
+      <span class="disp" style="min-width:96px;text-align:right">${x.left > 0 ? x.left + ' feles' : '✅'}</span></div>`).join('')}</div>
+    ${mine > 0 ? `<button class="btn green big" id="drink1">Ittam egy felest (−1)</button>` : '<div class="card green center disp">Te már kész vagy ✅</div>'}
+    <div class="center disp" style="margin:8px 0">${waiting ? `Még ${waiting} játékos iszik…` : 'Mindenki kész! 🎉'}</div>
+    ${isHost() && waiting ? '<button class="btn sm" id="forcenext">Tovább várakozás nélkül</button>' : ''}`;
 }
 function skipBtn(r){
   const on = onlineIds(), need = Math.ceil(on.length / 2), got = on.filter(id => S.cur.skips[id]).length, mine = !!S.cur.skips[S.pid];
@@ -596,7 +627,7 @@ function skipBtn(r){
 function vEnd(){
   const t = totals(), rank = Object.keys(S.players).map(id => [id, t[id] || 0]).sort((a, b) => b[1] - a[1]);
   return `<div class="logo disp" style="font-size:44px">🏁 VÉGE</div>
-    <div class="card list">${rank.map(([id, v], i) => `<div class="lb"><span class="pos">${['🥇', '🥈', '🥉'][i] || (i + 1) + '.'}</span><span style="font-size:24px">${esc(em(id))}</span><span class="grow">${esc(nm(id))}</span><span class="disp">${v} 🍺</span></div>`).join('')}</div>
+    <div class="card list">${rank.map(([id, v], i) => `<div class="lb"><span class="pos">${['🥇', '🥈', '🥉'][i] || (i + 1) + '.'}</span><span style="font-size:24px">${esc(em(id))}</span><span class="grow">${esc(nm(id))}</span><span class="disp">${v} 🥃</span></div>`).join('')}</div>
     ${isHost() ? '<button class="btn green big" id="newgame">Új játék</button>' : '<div class="center disp">A host újraindíthatja…</div>'}
     <button class="btn sm" id="leave" style="margin-top:14px">Kilépés</button>`;
 }
@@ -609,7 +640,7 @@ function bind(){
   s.querySelectorAll('[data-ms]').forEach(b => b.onclick = () => DB.set(R('meta/maxStake'), +b.dataset.ms));
   s.querySelectorAll('.emojis [data-e]').forEach(b => b.onclick = () => { S.name = $('#name').value; S.emoji = b.dataset.e; dirty(); });
   const on = (id, fn) => { const e = $(id); if (e) e.onclick = fn; };
-  on('#skip', toggleSkip); on('#start', hostStart); on('#alldone', submitAlloc); on('#endgame', hostEnd); on('#newgame', hostReset); on('#leave', leave);
+  on('#skip', toggleSkip); on('#drink1', iDrank); on('#forcenext', () => newBetting(S.round.n + 1)); on('#start', hostStart); on('#alldone', submitAlloc); on('#endgame', hostEnd); on('#newgame', hostReset); on('#leave', leave);
   on('#copy', () => { navigator.clipboard?.writeText(location.origin + location.pathname + '?room=' + S.room); });
   on('#new', () => { if (!takeProfile()) return; S.pid = S.pid || newPid(); createRoom(); });
   on('#joinb', () => { if (!takeProfile()) return; joinRoom($('#code').value); });
