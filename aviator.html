@@ -244,7 +244,7 @@ async function leave(){
   localStorage.removeItem('korty_last');
   S.unsubs.forEach(u => u()); S.curUnsub && S.curUnsub();
   try { await Promise.race([DB.set(R(`players/${S.pid}/online`), false), new Promise(r => setTimeout(r, 800))]); } catch {}
-  location.href = location.pathname;
+  location.href = './';
 }
 function subscribe(){
   const on = (p, cb) => S.unsubs.push(DB.onValue(R(p), v => { cb(v); dirty(); }));
@@ -526,7 +526,8 @@ function vJoin(){
   const q = new URLSearchParams(location.search).get('room') || '';
   const em0 = S.emoji || prof.emoji || EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
   S.emoji = em0; S.name = S.name || prof.name || '';
-  return `<div class="logo disp">KORTY<br>✈️ AVIATOR</div>
+  return `<a href="./" style="display:inline-block;margin-top:10px;font-size:15px">← Játékválasztó</a>
+  <div class="logo disp" style="margin-top:4px">KORTY<br>✈️ AVIATOR</div>
   <div class="card tilt1"><h3>Ki vagy te?</h3>
     <input type="text" id="name" maxlength="14" placeholder="Becenév" value="${esc(S.name)}" style="margin:8px 0">
     <div class="emojis">${EMOJIS.map(e => `<button data-e="${e}" class="${e === S.emoji ? 'sel' : ''}">${e}</button>`).join('')}</div>
