@@ -1,0 +1,2237 @@
+# Imposztor szótár. Formátum: '# Téma' sor, alatta soronként: szó|tipp
+
+# Filmek
+Titanic|jéghegy
+Shrek|mocsár
+Harry Potter|pálca
+Jégvarázs|hókirálynő
+Gladiátor|aréna
+Az oroszlánkirály|szavanna
+Avatar|kék
+Forrest Gump|csokoládé
+Star Wars|fénykard
+Terminátor|robot
+Mátrix|piros pirula
+Vissza a jövőbe|időgép
+Az Utolsó Mohikán|indián
+Rocky|ökölvívó
+Top Gun|vadászgép
+Die Hard|felhőkarcoló
+Alien|űrhajó
+Az ördög Pradát visel|divat
+Pretty Woman|limuzin
+Dirty Dancing|tánc
+Grease|brilliantin
+Notting Hill|könyvesbolt
+Négy esküvő és egy temetés|vőlegény
+Amélie csodálatos élete|Párizs
+Life Is Beautiful|láger
+A remény rabjai|börtön
+A keresztapa|maffia
+Pulp Fiction|bőrönd
+Kill Bill|szamurájkard
+Django elszabadul|western
+A jó, a rossz és a csúf|sivatag
+Volt egyszer egy vadnyugat|harmonika
+Ben Hur|szekérverseny
+Spartacus|rabszolga
+Troja|faló
+300|spártai
+Braveheart|szabadság
+Az utolsó szamuráj|katana
+Mulan|kínai
+Pocahontas|szél színei
+Aladdin|lámpás
+Szépség és a Szörnyeteg|rózsa
+Hamupipőke|kristálycipő
+Csipkerózsika|orsó
+Hófehérke|törpe
+Pinocchio|orr
+Dumbo|fülek
+Bambi|őz
+Maugli|dzsungel
+A dzsungel könyve|medve
+Peter Pan|Sohaország
+Alice Csodaországban|nyuszi
+Toy Story|játék
+Szörny Rt.|ajtó
+Némó nyomában|halacska
+Verdák|villám
+Ratatouille|patkány
+Wall-E|szemét
+Up|lufi
+Agymanók|érzelem
+Coco|csontváz
+Encanto|mágikus
+Moana|óceán
+Frozen|Elza
+Zootropolis|nyuszirendőr
+Kung Fu Panda|tészta
+Madagaszkár|oroszlán
+Ice Age|mamut
+Rio|papagáj
+Gru|banán
+Minyonok|sárga
+Így neveld a sárkányodat|Fogatlan
+Hotel Transylvania|vámpír
+Csizmás, a kandúr|kard
+A Lego-kaland|kocka
+Ralph lebontja a szériát|játékgép
+Cápamese|óceán
+Indiana Jones|ostor
+A múmia|homok
+Gyilkos hullámok|szörf
+Mad Max|sivatag
+Speed|busz
+John Wick|kutya
+Mission Impossible|ügynök
+James Bond|007
+Bourne-rejtély|amnézia
+Casino Royale|kártya
+Skyfall|ház
+Nincs idő meghalni|ügynök
+Batman|denevér
+Pókember|háló
+Vasember|páncél
+Amerika Kapitány|pajzs
+Thor|kalapács
+Hulk|zöld
+Bosszúállók|csapat
+Fekete Párduc|Wakanda
+Doctor Strange|varázslat
+Galaxis őrzői|mixtape
+Deadpool|maszk
+Wolverine|karmok
+X-Men|mutáns
+Joker|nevetés
+Wonder Woman|lasszó
+Aquaman|trident
+Flash|villám
+Fantasztikus négyes|nyújtózkodó
+Shazam|villám
+Az Éhezők Viadala|íj
+Alkonyat|vámpír
+Különben dühbe jövünk|autó
+Ryan közlegény megmentése|partraszállás
+Dunkirk|menekülés
+Schindler listája|lista
+A zongorista|zongora
+A nagy diktátor|bajusz
+Modern idők|futószalag
+Casablanca|reptér
+Elfújta a szél|déli
+Psycho|zuhany
+Ablakon át|távcső
+Szédülés|magasság
+Rémségek kicsiny boltja|növény
+Halloween|maszk
+Péntek 13|hokimaszk
+Rémálom az Elm utcában|karmok
+Tizenkét dühös ember|esküdt
+Az ördögűző|pap
+Ragyogás|szálloda
+Ez|bohóc
+Kedvencek temetője|macska
+Csillagok között|féreglyuk
+Inception|álom
+Interstellar|űr
+A Sötét Lovag|Joker
+Oppenheimer|atombomba
+Barbie|rózsaszín
+Dűne|fűszer
+Blade Runner|replikáns
+E.T.|ujj
+Harmadik típusú találkozások|UFO
+Gremlinek|víz
+Csodálatos Elme|matematika
+Good Will Hunting|zseni
+Halott Költők Társasága|vers
+Az élet csodaszép|karácsony
+Egyedül otthon|csapda
+Kevin|bűnözők
+Grinch|zöld
+Karácsonyi ének|kísértet
+Brokeback Mountain|cowboy
+Moulin Rouge|kankán
+La La Land|jazz
+Mamma Mia|ABBA
+A Nagy Gatsby|parti
+Anna Karenina|vonat
+Háború és béke|Napóleon
+Dr. Zsivágó|tél
+Pianista|romok
+Les Misérables|barikád
+A fantom|opera
+Chicago|színpad
+Mary Poppins|esernyő
+Muzsika hangja|Alpok
+My Fair Lady|virág
+Csendesen vágtat a Don|kozák
+A Pál utcai fiúk|labda
+Egri csillagok|vár
+Macskafogó|egér
+A Pál utcai srácok|grund
+Vuk|róka
+Kincsem|ló
+Hacktion|rendőr
+Argo|túsz
+Zsaruvér és csokoládé|rendőr
+Kútfejek|hatalom
+A tanú|dinnye
+Mephisto|ördög
+Szegénylegények|puszta
+Jób lázadása|zsidó
+Az ajtó|asszony
+Saul fia|krematórium
+Testről és lélekről|szarvas
+Dobd el a sorsot|szerencse
+A tökéletes vihar|hajó
+Armageddon|aszteroida
+Mély becsapódás|üstökös
+Holnapután|jégkorszak
+Gravitáció|asztronauta
+Marsi|burgonya
+Apollo 13|Hold
+Hidden Figures|NASA
+Titokzatos sziget|robinzon
+Cast Away|röplabda
+Robinson Crusoe|sziget
+Az élet Pi-je|tigris
+Kék lagúna|sziget
+A kincses sziget|térkép
+Moby Dick|bálna
+Cápa|fogak
+Piranha|halak
+Anakonda|kígyó
+Godzilla|szörny
+King Kong|majom
+Pacific Rim|robot
+Transformers|autó
+Gyorsabban, dühösebben|autóverseny
+Tizenegy jó barát|kaszinó
+Ocean's Eleven|rablás
+A nagy balhé|csalás
+Hetedik|bűn
+A bárányok hallgatnak|Hannibal
+Mindhalálig Hannibal|konyha
+Zodiákus|gyilkos
+Gyilkos elmék|profil
+Se7en|doboz
+Prestige|bűvész
+Agatha Christie|gyilkosság
+Gyilkosság az Orient expresszen|vonat
+Halál a Níluson|hajó
+Bűvészinas|varázsló
+A hobbit|sárkány
+Narnia krónikái|szekrény
+Eragon|sárkány
+Conan|barbár
+Merida|íjász
+Dragonheart|sárkány
+Csoda|arc
+Hugo|óra
+Zorro|kard
+Robin Hood|íj
+A három testőr|kard
+Kincsvadászok|térkép
+Balekok|csalás
+
+A Gyűrűk Ura|gyűrű
+Jurassic Park|dinoszaurusz
+Szörnyek Rt.|ijesztgetés
+Iron Man|páncél
+Szupermen|köpeny
+Doktor Strange|mágia
+Kapitány Amerika|pajzs
+Logan|karmok
+Karib-tenger kalózai|kalóz
+Ragadozó|vadász
+Rambo|dzsungel
+Becstelen brigantyk|náci
+Nagymenők|gengszterek
+Zöld mérföld|hóhér
+A ragyogás|szálloda
+Szárnyas fejvadász|replikáns
+Ghostbusters|szellemirtó
+Csodálatos Mrs. Maisel|stand-up
+Love Actually|karácsony
+Bohém rapszódia|Queen
+Elvis|király
+Rocketman|Elton
+Whiplash|dobos
+Fekete hattyú|balett
+A király beszéde|dadogás
+Tenet|idő
+Mentsétek meg Ryan közlegényt|normandiai partraszállás
+Pearl Harbor|támadás
+Apokalipszis most|Vietnám
+Született gyilkosok|pár
+Farkasokkal táncoló|prérik
+Trója|faló
+Alexander|hódító
+Ben-Hur|szekérverseny
+Kleopátra|királynő
+A tíz parancsolat|Mózes
+Noé|bárka
+Passió|keresztrefeszítés
+Da Vinci-kód|rejtély
+Angyalok és démonok|Vatikán
+Sherlock Holmes|nyomozó
+Poirot|bajusz
+Késélen|szúrás
+Gone Girl|eltűnés
+Hallgatók|bárányok
+Nyolcadik utas|hajó
+Prometheus|mérnökök
+A marsi|burgonya
+Első ember|holdraszállás
+Rejtett figurák|NASA
+Moneyball|baseball
+Rush|Forma-1
+Le Mans 66|autóverseny
+Gyors és dühös|autók
+Kingsman|öltöny
+Taken|lánya
+Nem vénnek való vidék|érme
+Fargo|hó
+A nagy Lebowski|fürdőköpeny
+Olasz meló|mini
+Pénzrablás|maszk
+Baby Driver|zene
+Kutyaszorítóban|tolvajok
+Egy csodálatos elme|matematikus
+Holt költők társasága|tanár
+Az élet szép|játék
+Cinema Paradiso|mozi
+Amélie|Párizs
+Intouchables|tolószék
+Parasite|pince
+Squid Game|játék
+Oldboy|folyosó
+Szerelmes hangjegyek|dal
+A legjobb ajánlat|aukció
+Aranyhaj|haj
+Autók|Villám McQueen
+Hogyan nevelj sárkányt|Fogatlan
+Jégkorszak|mamut
+A kis hableány|sellő
+Dzsungel könyve|Maugli
+Pinokkió|orr
+Pán Péter|sosemvolt
+Lilo és Stitch|Hawaii
+Tarzan|liána
+Hercules|hős
+Nagy hős 6|robot
+Mad Max Fury Road|tankautó
+Jó, a rossz és a csúf|western
+Egy maréknyi dollárért|poncsó
+Tűzgyűrű|robotok
+G.I. Joe|katonák
+Az aranypolgár|Rózsabimbó
+Hatodik érzék|szellem
+Annabelle|baba
+Démonok között|exorcista
+Sikoly|telefon
+Fűrész|csapda
+A fehér cápa|part
+Pokoli torony|tűz
+Twister|forgószél
+A holnap utáni nap|jégkorszak
+2012|özönvíz
+Deep Impact|üstökös
+Függetlenség napja|ufó
+Marslakók|ufók
+Mars Attacks|zöld
+Világok harca|tripod
+Cloverfield|szörny
+Hold|magány
+Ex Machina|robot
+Her|operációs rendszer
+Truman Show|kamera
+Sziget|klón
+Minority Report|jóslat
+A fekete Dália|rejtély
+Chinatown|detektív
+Mulholland Drive|hollywood
+# Foglalkozások
+Pék|kenyér
+Hentes|vágóhíd
+Cukrász|torta
+Szakács|serpenyő
+Pincér|tálca
+Bárpultos|koktél
+Barista|kávé
+Tanár|tábla
+Tanító|ábécé
+Professzor|előadás
+Orvos|vizsgálat
+Sebész|szike
+Fogorvos|fúró
+Állatorvos|kutya
+Ápoló|kórház
+Gyógyszerész|recept
+Pszichológus|kanapé
+Mentős|szirénák
+Tűzoltó|tömlő
+Rendőr|igazoltat
+Katona|egyenruha
+Őr|kapu
+Detektív|nyom
+Bíró|kalapács
+Ügyvéd|védő
+Ügyész|vád
+Újságíró|riport
+Író|regény
+Költő|vers
+Fotós|gép
+Operatőr|kamera
+Rendező|csapó
+Színész|szerep
+Énekes|mikrofon
+Zenész|hangszer
+Zongorista|billentyű
+Karmester|pálca
+Táncos|lépés
+Festő|vászon
+Szobrász|márvány
+Grafikus|rajz
+Építész|terv
+Mérnök|számítás
+Programozó|kód
+Informatikus|hálózat
+Rendszergazda|szerver
+Hacker|jelszó
+Tudós|kísérlet
+Kutató|labor
+Vegyész|lombik
+Fizikus|kvantum
+Csillagász|távcső
+Biológus|mikroszkóp
+Geológus|kő
+Régész|ásatás
+Történész|dátumok
+Könyvtáros|polc
+Levéltáros|irat
+Pilóta|kabin
+Légiutas-kísérő|ital
+Kapitány|hajó
+Matróz|árboc
+Autóbusz-sofőr|menetrend
+Taxis|mérő
+Kamionos|pótkocsi
+Vonatvezető|sín
+Kalauz|jegy
+Futár|csomag
+Postás|levél
+Szerelő|kulcs
+Villanyszerelő|vezeték
+Vízvezeték-szerelő|cső
+Asztalos|fa
+Lakatos|vas
+Kőműves|tégla
+Festő-mázoló|henger
+Burkoló|csempe
+Tetőfedő|cserép
+Kertész|virág
+Gazda|traktor
+Szőlész|szőlő
+Halász|háló
+Erdész|fa
+Vadász|puska
+Méhész|kaptár
+Pásztor|nyáj
+Bányász|akna
+Kohász|olvadék
+Hegesztő|szikra
+Esztergályos|gép
+Fodrász|olló
+Kozmetikus|arc
+Masszőr|kéz
+Edző|síp
+Sportoló|érem
+Jógaoktató|póz
+Táncoktató|ritmus
+Bűvész|kalap
+Bohóc|orr
+Légtornász|trapéz
+Zsonglőr|labda
+Cirkuszigazgató|manézs
+Mókamester|vicc
+Műsorvezető|stúdió
+Bemondó|hír
+Rádiós|adás
+Youtuber|vlog
+Influenszer|követő
+Streamer|élő
+Gamer|kontroller
+Tervező|rajz
+Divattervező|ruha
+Varrónő|cérna
+Szabó|méter
+Cipész|talp
+Ékszerész|arany
+Órás|fogaskerék
+Üveges|tábla
+Gyertyaöntő|viasz
+Kovács|üllő
+Fazekas|korong
+Ács|szög
+Kőfaragó|véső
+Mozdonyvezető|kürt
+Vezérigazgató|iroda
+Titkárnő|naptár
+Könyvelő|számla
+Pénztáros|kassza
+Eladó|pult
+Bankár|hitel
+Adószakértő|bevallás
+Közgazdász|piac
+Marketinges|kampány
+HR|állásinterjú
+Politikus|beszéd
+Polgármester|város
+Miniszter|kormány
+Diplomata|nagykövet
+Elnök|ország
+Király|korona
+Pápa|Vatikán
+Pap|szentmise
+Rabbi|zsinagóga
+Apáca|szerzetes
+Cserkész|nyakkendő
+Kukás|kuka
+Takarító|felmosó
+Portás|kulcs
+Biztonsági őr|kamera
+Bébiszitter|altatódal
+Dada|ringat
+Gondozó|idős
+Szociális munkás|segítség
+Védőnő|baba
+Bába|szülés
+Éjjeliőr|zseblámpa
+Légiirányító|radar
+Űrhajós|bolygó
+Búvár|palack
+Mentőúszó|medence
+Sofőr|kormány
+Parkolóőr|jegy
+Sztár|rajongó
+Modell|kifutó
+Manöken|ruha
+
+# Földrajz
+Magyarország|puszta
+Ausztria|Alpok
+Szlovákia|Tátra
+Románia|Erdély
+Szerbia|Belgrád
+Horvátország|Adria
+Szlovénia|Bled
+Ukrajna|Kijev
+Lengyelország|Varsó
+Csehország|sör
+Németország|autópálya
+Franciaország|torony
+Olaszország|csizma
+Spanyolország|szieszta
+Portugália|Lisszabon
+Svájc|csokoládé
+Belgium|waffle
+Hollandia|tulipán
+Dánia|Lego
+Svédország|IKEA
+Norvégia|fjord
+Finnország|szauna
+Izland|gejzír
+Írország|zöld
+Egyesült Királyság|Big Ben
+Skócia|kilt
+Görögország|Olümposz
+Törökország|Isztambul
+Bulgária|Napos part
+Albánia|Tirana
+Oroszország|Szibéria
+Fehéroroszország|Minszk
+Kína|nagy fal
+Japán|szamuráj
+Dél-Korea|K-pop
+Észak-Korea|határ
+India|Taj Mahal
+Pakisztán|Karacsi
+Thaiföld|elefánt
+Vietnam|rizs
+Indonézia|Bali
+Szingapúr|oroszlán
+Ausztrália|kenguru
+Új-Zéland|kiwi
+Egyiptom|piramis
+Marokkó|Szahara
+Kenya|szafari
+Dél-afrikai Köztársaság|Fokváros
+Nigéria|olaj
+Brazília|karnevál
+Argentína|tangó
+Chile|hosszú
+Peru|inka
+Kolumbia|kávé
+Kuba|szivar
+Mexikó|tacos
+Kanada|juharszirup
+Amerikai Egyesült Államok|New York
+Alaszka|medve
+Hawaii|hula
+Dubai|toronyház
+Izrael|Jeruzsálem
+Irán|Perzsia
+Irak|Bagdad
+Szaúd-Arábia|Mekka
+Katar|vb
+Budapest|Duna
+Debrecen|Nagytemplom
+Szeged|paprika
+Pécs|Zsolnay
+Győr|Rába
+Miskolc|Avas
+Eger|bika vér
+Székesfehérvár|koronázás
+Szombathely|Iseum
+Sopron|kékfrankos
+Veszprém|kézilabda
+Kecskemét|barack
+Nyíregyháza|állatpark
+Tokaj|aszú
+Hortobágy|csikós
+Esztergom|bazilika
+Visegrád|vár
+Szentendre|művészek
+Gyula|vár
+Hévíz|tó
+Siófok|party
+Keszthely|Festetics
+Tihany|lavanda
+Badacsony|bazalt
+Mátra|Kékes
+Bükk|erdő
+Zemplén|hegy
+Aggteleki-karszt|cseppkő
+Tisza|hullám
+Duna|kék
+Balaton|nyári
+Velencei-tó|nádas
+Fertő-tó|ritka
+Szentgotthárd|határ
+London|Temze
+Párizs|Szajna
+Berlin|fal
+Róma|Colosseum
+Madrid|Prado
+Lisszabon|villamos
+Athén|Akropolisz
+Isztambul|Boszporusz
+Moszkva|Kreml
+Szentpétervár|Ermitázs
+Bécs|Prater
+Prága|Moldva
+Varsó|Visztula
+Pozsony|vár
+Belgrád|Kalemegdan
+Zágráb|Ban Jelacic
+Ljubljana|sárkányhíd
+Bukarest|parlament
+Kolozsvár|Mátyás
+Sofia|Vitosa
+Amszterdam|bicikli
+Brüsszel|EU
+Koppenhága|kis hableány
+Stockholm|ABBA
+Oslo|Nobel
+Helsinki|szauna
+Reykjavik|fény
+Dublin|Guinness
+Edinburgh|vár
+Velence|gondola
+Milánó|dóm
+Firenze|Duomo
+Nápoly|pizza
+Barcelona|Gaudí
+Sevilla|flamenco
+Dubrovnik|városfal
+Split|Diocletianus
+Santorini|kék kupola
+Kréta|Knósszosz
+Mallorca|sangria
+Ibiza|party
+Szardínia|part
+Szicília|Etna
+Málta|lovagok
+Ciprus|Aphrodité
+Alpok|Mont Blanc
+Pireneusok|hegy
+Kárpátok|ív
+Tátra|csúcs
+Himalája|Everest
+Andok|lámák
+Sziklás-hegység|medve
+Kilimandzsáró|hó
+Szahara|sivatag
+Amazonas|esőerdő
+Nílus|hosszú
+Mississippi|gőzhajó
+Rajna|Loreley
+Volga|orosz
+Jeges-tenger|jég
+Földközi-tenger|olajfa
+Adria|kék
+Fekete-tenger|Várna
+Balti-tenger|borostyán
+Északi-tenger|szél
+Karib-tenger|kalózok
+Csendes-óceán|legnagyobb
+Atlanti-óceán|titanic
+Indiai-óceán|Maldív-szigetek
+Antarktisz|pingvin
+Északi-sark|jegesmedve
+Grönland|jég
+Madagaszkár|maki
+Új-Guinea|Pápua
+Bermuda-háromszög|rejtély
+Atlantisz|elsüllyedt
+
+# Helyek
+Aquapark|csúszda
+Strand|napozás
+Uszoda|medence
+Wellness|szauna
+Termálfürdő|gőz
+Balaton|nádas
+Velencei-tó|kishajó
+Margitsziget|park
+Halászbástya|kilátó
+Parlament|kupola
+Hősök tere|szobor
+Lánchíd|oroszlán
+Szabadság híd|zöld
+Gellért-hegy|szobor
+Városliget|tó
+Vajdahunyad vára|kastély
+Széchenyi fürdő|sakk
+Operaház|előadás
+Bazilika|harang
+Nagycsarnok|piac
+Ruin bar|romos
+Vásárcsarnok|zöldség
+Bevásárlóközpont|üzletek
+Piac|árus
+Hipermarket|kosár
+Pékség|illat
+Patika|gyógyszer
+Orvosi rendelő|várószoba
+Kórház|ágy
+Mentőállomás|szirénák
+Rendőrség|fogda
+Tűzoltóság|tömlő
+Iskola|csengő
+Egyetem|előadó
+Kollégium|szoba
+Könyvtár|csend
+Múzeum|kiállítás
+Galéria|festmény
+Mozi|popcorn
+Színház|függöny
+Koncertterem|zene
+Diszkó|fény
+Kocsma|pult
+Étterem|menü
+Kávézó|eszpresszó
+Pizzéria|kemence
+Gyorsétterem|tálca
+Cukrászda|torta
+Fagylaltozó|gombóc
+Büfé|pult
+Menza|tálca
+Benzinkút|tankol
+Autómosó|hab
+Szerviz|emelő
+Parkoló|jegy
+Garázs|autó
+Autópálya|díj
+Híd|folyó
+Alagút|sötét
+Körforgalom|autó
+Vasútállomás|peron
+Buszmegálló|várakozás
+Repülőtér|kapu
+Kikötő|hajó
+Metró|aluljáró
+Villamosmegálló|sín
+Taxiállomás|sofőr
+Hotel|recepció
+Panzió|reggeli
+Kemping|sátor
+Apartman|bérlet
+Villa|medence
+Kastély|torony
+Kunyhó|fa
+Tanya|ól
+Falu|templom
+Város|forgalom
+Főváros|kormány
+Félsziget|víz
+Hegy|csúcs
+Völgy|patak
+Barlang|cseppkő
+Erdő|fák
+Rét|virág
+Mező|szántó
+Sivatag|homok
+Dzsungel|liána
+Szavanna|zebra
+Tundra|fagy
+Gleccser|jég
+Vulkán|láva
+Vízesés|zuhatag
+Tó|hal
+Folyó|part
+Tenger|hullám
+Óceán|mély
+Part|homok
+Sziklaszirt|meredek
+Kanyon|szikla
+Oázis|pálma
+Korallzátony|hal
+Sarkkör|hideg
+Mocsár|béka
+Szigetcsoport|szigetek
+Állatkert|ketrec
+Cirkusz|sátor
+Vidámpark|hullámvasút
+Tematikus park|játék
+Kalandpark|kötél
+Játszótér|hinta
+Focipálya|kapu
+Stadion|lelátó
+Edzőterem|súlyok
+Korcsolyapálya|jég
+Sípálya|lift
+Golfpálya|lyuk
+Teniszpálya|háló
+Lovarda|ló
+Maratoni pálya|futó
+Templom|harang
+Kolostor|szerzetes
+Zsinagóga|menóra
+Mecset|minaret
+Temető|sírkő
+Kápolna|kereszt
+Pagoda|Ázsia
+Piramis|fáraó
+Colosseum|Róma
+Eiffel-torony|vasszerkezet
+Big Ben|óra
+Szabadság-szobor|fáklya
+Akropolisz|oszlop
+Kínai nagy fal|őrtorony
+Taj Mahal|márvány
+Machu Picchu|inka
+Szahara|dűne
+Gran Canyon|vörös
+Niagara-vízesés|zuhatag
+Mount Everest|csúcs
+Vatikán|pápa
+Louvre|Mona Lisa
+Times Square|reklám
+Disneyland|Mickey
+Hollywood|filmsztár
+Las Vegas|kaszinó
+Velence|gondola
+Amszterdam|csatorna
+Prága|Károly híd
+Bécs|Schönbrunn
+Párizs|szerelem
+Róma|Pantheon
+Barcelona|Sagrada Familia
+New York|felhőkarcoló
+Tokió|neon
+Dubai|Burdzs Kalifa
+Pince|hűvös
+Padlás|poros
+Konyha|tűzhely
+Fürdőszoba|kád
+Nappali|kanapé
+Hálószoba|ágy
+Gyerekszoba|játék
+Iroda|asztal
+Műhely|szerszám
+Pajta|szalma
+Istálló|trágya
+Üvegház|paradicsom
+Kert|virágágyás
+Udvar|kapu
+Erkély|virág
+Tető|cserép
+Lift|gomb
+Folyosó|ajtók
+Lépcsőház|korlát
+Mosoda|dob
+Fodrászat|olló
+Borbély|borotva
+Kozmetika|arc
+Tetoválószalon|tű
+Posta|bélyeg
+Bank|automata
+Biztosító|kötvény
+Hivatal|sor
+Börtön|rács
+Laktanya|katona
+Határ|őr
+Vámhivatal|útlevél
+Konzulátus|vízum
+Nagykövetség|zászló
+Gyár|gép
+Bánya|csille
+Naperőmű|panel
+Atomerőmű|reaktor
+Gát|víz
+Csatorna|hajó
+Kút|vödör
+Űrállomás|lebegés
+
+# Híres emberek
+Albert Einstein|relativitás
+Isaac Newton|alma
+Galileo Galilei|távcső
+Marie Curie|rádium
+Nikola Tesla|villám
+Thomas Edison|izzó
+Stephen Hawking|fekete lyuk
+Charles Darwin|evolúció
+Leonardo da Vinci|Mona Lisa
+Michelangelo|Sixtus
+Picasso|kubizmus
+Van Gogh|fül
+Salvador Dalí|bajusz
+Frida Kahlo|szemöldök
+Mozart|Salzburg
+Beethoven|süket
+Shakespeare|Hamlet
+Tolsztoj|háború
+Dosztojevszkij|bűn
+Mark Twain|Tom Sawyer
+Hemingway|öregember
+Agatha Christie|krimi
+J. K. Rowling|varázsló
+Tolkien|gyűrű
+Jules Verne|tengeralattjáró
+H. C. Andersen|mese
+Charlie Chaplin|bajusz
+Marilyn Monroe|szoknya
+Audrey Hepburn|reggeli
+Elvis Presley|rock and roll
+Michael Jackson|moonwalk
+Madonna|pop
+Freddie Mercury|Queen
+John Lennon|Imagine
+Bob Dylan|Nobel
+Jimi Hendrix|gitár
+Bruce Lee|kung fu
+Muhammad Ali|bokszoló
+Pelé|brazil
+Lionel Messi|argentin
+Cristiano Ronaldo|CR7
+Zinédine Zidane|fejes
+Ferenc Puskás|Aranycsapat
+Michael Jordan|23
+Kobe Bryant|Lakers
+LeBron James|király
+Usain Bolt|villám
+Michael Phelps|úszó
+Roger Federer|svájci
+Novak Djokovic|szerb
+Serena Williams|tenniszes
+Lewis Hamilton|F1
+Ayrton Senna|brazil
+Michael Schumacher|Ferrari
+Tiger Woods|golf
+Napóleon|császár
+Julius Caesar|Rubicon
+Kleopátra|fáraó
+Nagy Sándor|hódító
+Dzsingisz kán|mongol
+Churchill|szivar
+Lincoln|rabszolga
+George Washington|elnök
+Barack Obama|elnök
+Donald Trump|elnök
+Gandhi|erőszakmentes
+Nelson Mandela|Dél-Afrika
+Martin Luther King|álom
+Che Guevara|forradalmár
+Kolumbusz|Amerika
+Marco Polo|selyem
+Neil Armstrong|Hold
+Jurij Gagarin|űr
+Elon Musk|rakéta
+Jeff Bezos|Amazon
+Bill Gates|Microsoft
+Steve Jobs|Apple
+Mark Zuckerberg|Facebook
+Larry Page|Google
+Warren Buffett|befektető
+Szent István|korona
+Kossuth Lajos|Habsburg
+Széchenyi István|Lánchíd
+Petőfi Sándor|költő
+Arany János|Toldi
+Jókai Mór|regény
+Ady Endre|költő
+József Attila|Dunánál
+Móricz Zsigmond|Légy jó
+Kosztolányi Dezső|Édes Anna
+Szabó Magda|Abigél
+Molnár Ferenc|Pál utca
+Bartók Béla|népzene
+Liszt Ferenc|zongora
+Kodály Zoltán|módszer
+Rubik Ernő|kocka
+Neumann János|számítógép
+Szent-Györgyi Albert|paprika
+Puskás Tivadar|telefonhírmondó
+Bolyai János|geometria
+Semmelweis Ignác|kézmosás
+Teller Ede|bomba
+Kármán Tódor|aerodinamika
+Jedlik Ányos|dinamó
+Kandó Kálmán|villanymozdony
+Hunyadi János|nándorfehérvár
+Rákóczi Ferenc|szabadságharc
+Deák Ferenc|bölcs
+Orbán Viktor|miniszterelnök
+Áder János|elnök
+Sólyom László|elnök
+Göncz Árpád|író
+Kádár János|rendszer
+Nagy Imre|forradalom
+Horthy Miklós|kormányzó
+Habsburg Ottó|trónörökös
+Erzsébet királyné|Sissi
+Ferenc József|császár
+Mária Terézia|királynő
+II. Erzsébet|királynő
+Károly király|trónörökös
+Diana hercegné|Walesi
+Kate Middleton|hercegné
+Meghan Markle|hercegné
+Taylor Swift|turné
+Beyoncé|királynő
+Rihanna|esernyő
+Lady Gaga|hús
+Billie Eilish|zöld
+Ed Sheeran|gitáros
+Adele|Hello
+Shakira|csípő
+Eminem|rapper
+Snoop Dogg|kutya
+Ariana Grande|lófarok
+Justin Bieber|baby
+Harry Styles|One Direction
+Tom Hanks|Forrest
+Brad Pitt|sármos
+Leonardo DiCaprio|Oscar
+Johnny Depp|kalóz
+Robert Downey Jr.|Vasember
+Chris Hemsworth|Thor
+Scarlett Johansson|Fekete Özvegy
+Angelina Jolie|Lara
+Jennifer Aniston|Rachel
+Will Smith|pofon
+Arnold Schwarzenegger|Terminátor
+Sylvester Stallone|Rocky
+Jackie Chan|akció
+Keanu Reeves|Neo
+Morgan Freeman|hang
+Anthony Hopkins|Hannibal
+Daniel Radcliffe|Harry
+Emma Watson|Hermione
+Bud Spencer|pofon
+Terence Hill|spagetti
+Louis de Funès|grimasz
+Gérard Depardieu|Obelix
+
+# Sorozatok
+Breaking Bad|kémia
+Better Call Saul|ügyvéd
+Barátok|kávézó
+Trónok harca|vaskorona
+A Simpson család|sárga
+South Park|Kenny
+Family Guy|Stewie
+Futurama|Bender
+Squid Game|zöld
+Stranger Things|Démogorgon
+Netflix|streaming
+A korona|királynő
+Bridgerton|bál
+Wednesday|Addams
+A Mandalóri|Grogu
+The Witcher|szörnyvadász
+Vikingek|hajó
+Rome|légiós
+Sherlock|nagyító
+Doctor Who|TARDIS
+Black Mirror|képernyő
+Lost|sziget
+Dexter|vér
+House|orvos
+Grace klinika|sebész
+Vészhelyzet|kórház
+CSI|helyszínelő
+NCIS|tengerészet
+Esküdt ellenség|bíróság
+Gyilkos elmék|profil
+Mentalista|hipnózis
+Castle|író
+Szívek szállodája|kisváros
+Gilmore Girls|kávé
+Szex és New York|cipő
+Gossip Girl|pletyka
+Született feleségek|Wisteria
+Gyilkos kisváros|rejtély
+Twin Peaks|kávé
+X-akták|UFO
+Buffy|karó
+Szellemekkel suttogó|medium
+Charmed|varázslat
+Mizújs, Scooby-Doo?|kutya
+Tom és Jerry|macska
+Micimackó|méz
+Pókember animációs|háló
+Pokémon|labda
+Dragon Ball|gömb
+Naruto|nindzsa
+One Piece|kalóz
+Attack on Titan|fal
+Death Note|füzet
+Sailor Moon|hold
+Doraemon|robotmacska
+Pingvinek|Madagaszkár
+SpongyaBob|ananász
+Peppa malac|sár
+Mancs őrjárat|kutya
+Bluey|kutya
+Dóra|térkép
+Mickey egér|fülek
+Donald kacsa|matrózruha
+Garfield|lasagne
+Tini nindzsa teknőcök|pizza
+Transformers|autó
+Pocoyo|kisfiú
+Frakk|macskák réme
+Vízipók-csodapók|kereszteshátú
+Süsü|sárkány
+Szomszédok|lépcsőház
+Barátok közt|közös
+Jóban Rosszban|kórház
+Terápia|pszichológus
+Hacktion|nyomozó
+Tűzvonalban|rendőr
+Cobra 11|autó
+Derrick|felügyelő
+Columbo|esőkabát
+Kojak|nyalóka
+Monk|rendmániás
+Nyomozó Murdoch|Toronto
+Miss Marple|kötés
+Poirot|bajusz
+Marvel Daredevil|vak
+Loki|idő
+WandaVision|valóság
+Sötét|barlang
+Pénzrablás|maszk
+Narcos|kokain
+Ozark|mosoda
+Peaky Blinders|sapka
+Downton Abbey|kastély
+The Office|iroda
+Brooklyn 99|rendőr
+Modern család|családi
+Így jártam anyátokkal|kék kürt
+Agymenők|fizikus
+Két pasi meg egy kicsi|férfiak
+Seinfeld|semmi
+Fresh Prince|Bel-Air
+Dallas|olajmágnás
+Dinasztia|gazdag
+Santa Barbara|szappanopera
+Esmeralda|telenovella
+Isaura|rabszolga
+Baywatch|vízimentő
+Knight Rider|autó
+A Szupercsapat|furgon
+MacGyver|bicska
+Walker, a texasi kopó|kalap
+Xéna|harcos
+Herkules|erő
+Star Trek|Enterprise
+Battlestar Galactica|cylon
+The Expanse|aszteroida
+Westworld|robot
+Chernobyl|reaktor
+Mad Men|reklám
+Boardwalk Empire|alkohol
+Sopranos|maffia
+The Wire|lehallgatás
+Fargo|hó
+True Detective|nyomozás
+Yellowstone|farm
+Succession|cég
+Ted Lasso|futball
+The Bear|étterem
+Emily Párizsban|divat
+Elit|iskola
+Ginny és Georgia|anya
+
+# Sportok
+Foci|gól
+Kosárlabda|palánk
+Kézilabda|kapus
+Röplabda|háló
+Vízilabda|medence
+Tenisz|ütő
+Asztalitenisz|pingpong
+Squash|fal
+Golf|lyuk
+Rögbi|tarkó
+Amerikai futball|sisak
+Baseball|ütő
+Krikett|kapu
+Floorball|bot
+Strandröplabda|homok
+Strandfoci|homok
+Futsal|terem
+Teke|golyó
+Bowling|gurít
+Biliárd|dákó
+Snooker|dákó
+Darts|nyíl
+Sakk|huszár
+Dámajáték|korong
+Go|kő
+Póker|blöff
+Bridzs|licit
+Úszás|medence
+Műugrás|ugródeszka
+Szinkronúszás|orrcsipesz
+Vízisí|motorcsónak
+Szörf|hullám
+Vitorlázás|vitorla
+Evezés|lapát
+Kajak|lapát
+Kenu|vízi
+Hegymászás|kötél
+Sziklamászás|fal
+Túrázás|bakancs
+Síelés|lejtő
+Snowboard|deszka
+Műkorcsolya|piruett
+Gyorskorcsolya|ovális
+Curling|seprű
+Bob|pálya
+Szánkó|hó
+Sílövés|puska
+Biatlon|puska
+Síugrás|sánc
+Kerékpár|pedál
+Tour de France|sárga trikó
+BMX|ugrató
+Mountain bike|terep
+Motocross|sár
+Forma-1|boxutca
+Gokart|kanyar
+Rali|bukó
+Motoros GP|dőlés
+Triatlon|vasember
+Maraton|42 km
+Futás|cipő
+Gyaloglás|tempó
+Távolugrás|homok
+Magasugrás|léc
+Súlylökés|golyó
+Diszkoszvetés|korong
+Kalapácsvetés|drót
+Gátfutás|akadály
+Akadályfutás|árok
+Ötpróba|lovaglás
+Rövidpályás gyorskorcsolya|ovális
+Gimnasztika|korlát
+Ritmikus gimnasztika|szalag
+Aerobik|zene
+Akrobatikus torna|piramis
+Ugrás|ugrószekrény
+Gyűrű|karika
+Nyújtó|rúd
+Talajtorna|szőnyeg
+Súlyemelés|rúd
+Fitnesz|terem
+Crossfit|dobozugrás
+Kondi|izom
+Jóga|póz
+Pilates|labda
+Boksz|kesztyű
+Kick-box|rúgás
+Judo|öv
+Karate|kata
+Taekwondo|rúgás
+Birkózás|fogás
+Vívás|tőr
+Íjászat|nyíl
+Sportlövészet|céltábla
+Lovaglás|nyereg
+Díjugratás|akadály
+Lovas póló|labda
+Fogathajtás|szekér
+Pankráció|ring
+MMA|ketrec
+Szumó|gyűrű
+Capoeira|brazil
+Tánc|ritmus
+Salsa|latin
+Breaktánc|fejtető
+Gördeszka|trükk
+Görkorcsolya|kerék
+Hullámlovaglás|deszka
+Búvárkodás|palack
+Sportmászás|bika
+Paintball|festék
+Rodeó|bika
+Horgászat|bot
+Pecázás|csalétek
+Vadászat|puska
+Kajakpóló|csónak
+Sárkányhajó|dob
+Ejtőernyőzés|ugrás
+Siklóernyő|hegy
+Hőlégballon|kosár
+Falmászás|bika
+Parkour|ugrik
+Tájfutás|térkép
+Quidditch|seprű
+Hoki|ütő
+Petanque|golyó
+Kispályás foci|műfű
+Baseball softball|labda
+Gáttalan futás|rajt
+Staféta|bot
+Strandkézilabda|homok
+Kajakkenu|vizes
+Jetski|motoros
+Motorcsónak|hajó
+Gyorsasági úszás|medence
+Páros korcsolya|emelés
+Jégtánc|pár
+Sportakrobatika|ugrás
+Mazsorett|bot
+Pompom|lányok
+Zsonglőrködés|labda
+Ping-pong|ütő
+Foci-vb|trófea
+Olimpia|gyűrűk
+Paralimpia|kerekesszék
+Spartan Race|akadály
+Ironman|triatlon
+
+# Tárgyak
+Esernyő|eső
+Olló|vág
+Kés|éles
+Villa|ételt
+Kanál|leves
+Tányér|étel
+Pohár|ital
+Bögre|fül
+Palack|üveg
+Serpenyő|nyél
+Fazék|fedő
+Edény|konyha
+Hűtő|fagy
+Mikrohullámú sütő|forgótányér
+Tűzhely|láng
+Mosógép|dob
+Szárító|forró
+Porszívó|zaj
+Vasaló|gőz
+Kávéfőző|filter
+Turmixgép|kés
+Mixer|habverő
+Mérleg|súly
+Óra|mutató
+Ébresztőóra|csörög
+Karóra|csukló
+Falióra|inga
+Naptár|dátum
+Toll|tinta
+Ceruza|radír
+Füzet|vonalas
+Könyv|oldal
+Újság|hír
+Térkép|jel
+Levél|boríték
+Bélyeg|posta
+Fénykép|album
+Festmény|keret
+Tükör|visszatükröz
+Szekrény|ajtó
+Asztal|láb
+Szék|támla
+Kanapé|párna
+Ágy|matrac
+Párna|toll
+Takaró|meleg
+Lámpa|izzó
+Gyertya|láng
+Zseblámpa|elem
+Ventilátor|lapát
+Fűtőtest|radiátor
+Klíma|hideg
+Televízió|távirányító
+Távirányító|elem
+Rádió|antenna
+Hangszóró|basszus
+Fejhallgató|fül
+Mikrofon|beszéd
+Telefon|csörög
+Okostelefon|érintőképernyő
+Laptop|billentyű
+Egér|görgő
+Billentyűzet|gomb
+Monitor|pixel
+Nyomtató|tinta
+Pendrive|USB
+Töltő|kábel
+Powerbank|akkumulátor
+Kamera|lencse
+Drón|propeller
+Hátizsák|váll
+Bőrönd|kerék
+Pénztárca|bankkártya
+Kulcs|zár
+Kulcstartó|csomó
+Tárca|bőr
+Szemüveg|dioptria
+Napszemüveg|nyár
+Sapka|fej
+Sál|nyak
+Kesztyű|ujj
+Cipő|fűző
+Csizma|sár
+Zokni|pár
+Nadrág|zseb
+Póló|nyomat
+Kabát|cipzár
+Pulóver|kötött
+Öv|csat
+Nyakkendő|csomó
+Gyűrű|ujj
+Nyaklánc|medál
+Karkötő|csukló
+Fésű|haj
+Hajszárító|meleg
+Borotva|szőr
+Fogkefe|paszta
+Törölköző|száraz
+Szappan|hab
+Sampon|haj
+Parfüm|illat
+Rúzs|száj
+Pelenka|baba
+Cumi|szop
+Játék|gyerek
+Baba|haj
+Plüssmackó|ölelés
+Lego|kocka
+Társasjáték|dobókocka
+Kártya|pakli
+Sakktábla|bábu
+Labda|pattan
+Roller|lábak
+Gördeszka|kerék
+Bicikli|lánc
+Autó|kerék
+Motor|sisak
+Kerék|abroncs
+Kormány|kanyar
+Sisak|fej
+Hinta|lendít
+Csúszda|lecsúszik
+Kosár|vásárlás
+Zacskó|nylon
+Papírdoboz|csomagolás
+Léggömb|levegő
+Zászló|árbocon
+Sátor|cövek
+Hálózsák|hideg
+Horgászbot|zsinór
+Háló|kötél
+Kötél|csomó
+Létra|fok
+Kalapács|szög
+Fúró|lyuk
+Szög|fa
+Lakat|kulcs
+Seprű|szemét
+Lapát|föld
+Ásó|kert
+Gereblye|levél
+Locsolókanna|víz
+Tömlő|csap
+Vödör|fül
+Kerti szék|nyár
+Grill|parázs
+Pad|park
+Kuka|szemét
+Lámpaoszlop|utca
+Postaláda|levél
+Telefonfülke|érme
+Autómata|érme
+Pénz|bankó
+Érme|fej vagy írás
+Bankkártya|PIN
+Pecsét|tinta
+Hangszer|zene
+Gitár|húr
+Zongora|billentyű
+Dob|ütő
+Furulya|lyuk
+Hegedű|vonó
+Szaxofon|fúj
+Trombita|rézfúvós
+Harmonika|fújtató
+Tűzőgép|kapocs
+Cellux|ragaszt
+Ragasztó|csepp
+Radír|ceruza
+Vonalzó|centi
+Tolltartó|iskola
+Iskolatáska|vállon
+Tábla|kréta
+Kréta|por
+Szivacs|nedves
+Zsebkés|kemping
+Gyufa|láng
+Öngyújtó|szikra
+Hamutartó|csikk
+Szemétzsák|kuka
+Konzervnyitó|doboz
+Dugóhúzó|pezsgő
+Sörnyitó|kupak
+Szalvéta|ételnél
+Abrosz|asztal
+Függöny|ablak
+Szőnyeg|padló
+Fotel|karfa
+Polc|könyvek
+Fiók|zár
+Kád|víz
+Zuhanyfej|csepp
+WC|papír
+Mosdókagyló|csap
+Csap|víz
+Radiátor|meleg
+
+# Videójátékok
+Minecraft|kocka
+Fortnite|csata
+Roblox|avatar
+Among Us|űrhajó
+Fall Guys|bab
+Rocket League|autó focizik
+FIFA|futball
+EA Sports FC|futball
+NBA 2K|kosár
+Madden NFL|amerikai
+Call of Duty|háború
+Battlefield|háború
+Counter-Strike|terrorista
+Valorant|ügynök
+Overwatch|hős
+League of Legends|MOBA
+Dota 2|MOBA
+World of Warcraft|ork
+Diablo|pokol
+StarCraft|zerg
+Warcraft|ork
+Age of Empires|civilizáció
+Civilization|város
+Total War|csata
+Mount and Blade|lovag
+The Witcher 3|Geralt
+Skyrim|sárkány
+Fallout|bunker
+Elder Scrolls|Tamriel
+Dark Souls|nehéz
+Elden Ring|Tarnished
+Bloodborne|vadász
+Sekiro|shinobi
+Zelda|Link
+Super Mario|gomba
+Mario Kart|banán
+Donkey Kong|hordó
+Kirby|rózsaszín
+Metroid|vadász
+Pokémon|labda
+Animal Crossing|sziget
+Splatoon|tinta
+Smash Bros|harc
+Sonic|gyűrű
+Pac-Man|szellem
+Tetris|blokk
+Space Invaders|idegen
+Pong|ütő
+Asteroids|kő
+Snake|nokia
+Super Smash Bros|ring
+Street Fighter|kombó
+Mortal Kombat|fatality
+Tekken|ököl
+Soulcalibur|kard
+Grand Theft Auto|autó
+Red Dead Redemption|cowboy
+Cyberpunk 2077|neon
+Assassin's Creed|rejtőzés
+Far Cry|dzsungel
+Watch Dogs|hacker
+Prince of Persia|homok
+Tomb Raider|Lara
+Uncharted|kincs
+The Last of Us|gomba
+God of War|Kratos
+Horizon|robotdinó
+Batman Arkham|Gotham
+Hitman|ügynök
+Metal Gear Solid|kígyó
+Resident Evil|zombi
+Silent Hill|köd
+Dead Space|űr
+Outlast|kamera
+Five Nights at Freddy's|medve
+Amnesia|sötét
+Portal|lyuk
+Half-Life|feszítővas
+Left 4 Dead|zombi
+Doom|démon
+Quake|rakéta
+Wolfenstein|nácik
+Halo|Master Chief
+Gears of War|láncfűrész
+Mass Effect|Shepard
+Dragon Age|sárkány
+Baldur's Gate|kocka
+Final Fantasy|kristály
+Kingdom Hearts|Disney
+Dragon Quest|nyálkás
+Persona|árnyék
+Genshin Impact|gacha
+Stardew Valley|farm
+Terraria|ásás
+Don't Starve|éhezés
+Hollow Knight|bogár
+Celeste|hegy
+Hades|Zagreus
+Cuphead|cirkusz
+Undertale|kegyelem
+The Sims|életszimulátor
+SimCity|város
+RollerCoaster Tycoon|hullámvasút
+Cities Skylines|közlekedés
+Farming Simulator|traktor
+Euro Truck Simulator|kamion
+Need for Speed|rendőrség
+Gran Turismo|szimulátor
+Forza Horizon|nyílt
+Mario Party|dobókocka
+Candy Crush|cukor
+Angry Birds|csúzli
+Flappy Bird|cső
+Subway Surfers|vonat
+Temple Run|szörny
+Clash of Clans|falu
+Clash Royale|kártya
+Brawl Stars|brawler
+Pokémon GO|kamera
+Plants vs Zombies|napraforgó
+Fruit Ninja|szeletel
+Cut the Rope|zsineg
+Hay Day|farm
+Minesweeper|akna
+Pasziánsz|kártya
+Solitaire|kártya
+Lego Star Wars|kocka
+Rayman|kéz
+Crash Bandicoot|lukas
+Spyro|sárkány
+Ratchet and Clank|robot
+Sly Cooper|mosómedve
+Jak and Daxter|ottsie
+Lemmings|szikla
+Worms|bazooka
+Prison Architect|rabok
+Rust|túlélés
+DayZ|zombi
+ARK|dinoszaurusz
+Palworld|lény
+Lethal Company|szörny
+Phasmophobia|szellem
+Cult of the Lamb|bárány
+Slay the Spire|kártya
+It Takes Two|páros
+Overcooked|konyha
+Escape Room|szoba
+GeoGuessr|térkép
+Wordle|szó
+
+# Zene
+Koncert|színpad
+Fesztivál|sátor
+Volt fesztivál|Sopron
+Dal|szöveg
+Refrén|visszatér
+Dallam|fülbemászó
+Ritmus|ütem
+Gitár|húr
+Basszusgitár|mély
+Zongora|billentyű
+Szintetizátor|billentyű
+Hegedű|vonó
+Cselló|térd
+Nagybőgő|álló
+Hárfa|húr
+Furulya|fúj
+Fuvola|ezüst
+Klarinét|nád
+Szaxofon|jazz
+Trombita|csillogó
+Harsona|tolat
+Tuba|hatalmas
+Kürt|spirál
+Harmonika|fújtató
+Citera|húr
+Cimbalom|verő
+Tárogató|magyar
+Duda|zsák
+Dobkészlet|lábdob
+Ütőhangszer|marimba
+Orgona|sípok
+Hangverseny|karmester
+Zenekar|hangszerek
+Kórus|többszólamú
+Együttes|bandák
+Énekes|hang
+Rapper|rím
+DJ|pult
+Producer|stúdió
+Zeneszerző|kotta
+Karmester|pálca
+Beatles|Liverpool
+Rolling Stones|nyelv
+Queen|Freddie
+Pink Floyd|prizma
+Led Zeppelin|lépcső
+AC/DC|villám
+Metallica|nehézfém
+Nirvana|Kurt
+Guns N Roses|rózsa
+Aerosmith|Steven
+Bon Jovi|élő
+U2|Bono
+Coldplay|sárga
+Radiohead|OK
+Oasis|testvérek
+Muse|zongora
+Red Hot Chili Peppers|zokni
+Linkin Park|nu metal
+Imagine Dragons|hangos
+Maroon 5|Adam
+ABBA|Svédország
+Bee Gees|disco
+Michael Jackson|moonwalk
+Madonna|pop
+Prince|lila
+Elvis Presley|csípő
+Frank Sinatra|swing
+Whitney Houston|ballada
+Beyoncé|királynő
+Rihanna|esernyő
+Taylor Swift|turné
+Ariana Grande|lófarok
+Billie Eilish|zöld haj
+Adele|ballada
+Ed Sheeran|looper
+Justin Bieber|baby
+Lady Gaga|húsruha
+Katy Perry|cica
+Dua Lipa|diszkó
+The Weeknd|éjszaka
+Drake|hotline
+Eminem|Detroit
+Snoop Dogg|kutya
+Tupac|Death Row
+50 Cent|lövés
+Kanye West|Yeezy
+Daft Punk|sisak
+Avicii|svéd DJ
+Calvin Harris|DJ
+David Guetta|francia
+Bob Marley|reggae
+Louis Armstrong|trombita
+Ray Charles|vak
+Mozart|Salzburg
+Beethoven|süket
+Bach|barokk
+Liszt Ferenc|magyar
+Bartók Béla|népzene
+Kodály Zoltán|módszer
+Erkel Ferenc|himnusz
+Vivaldi|évszakok
+Chopin|nocturne
+Schubert|Ave Maria
+Strauss|keringő
+Presser Gábor|zongora
+Omega|gyöngyhajú
+Illés|zenekar
+Locomotiv GT|beat
+Edda|Pataky
+Tankcsapda|rock
+Republic|zenekar
+Quimby|Kiss Tibi
+Kispál és a Borz|Lovasi
+Wellhello|zenekar
+Majka|rapper
+Azahriah|rapper
+Dzsúdló|rap
+Rúzsa Magdi|énekesnő
+Caramel|zenekar
+Hooligans|rock
+Halott Pénz|rap
+Zorall|zenekar
+Karácsonyi dal|fenyő
+Himnusz|nemzeti
+Szózat|ének
+Altatódal|ringat
+Népdal|falu
+Operett|Mágnás Miska
+Opera|ária
+Musical|színpad
+Rock|gitár
+Pop|slágerlista
+Hip-hop|rap
+Jazz|improvizáció
+Blues|melankólia
+Country|gitár
+Reggae|jamaica
+Metal|torzítás
+Punk|szeg
+Disco|csillogó
+Techno|beat
+House|DJ
+Klasszikus zene|zenekar
+Karaoke|szöveg
+Zenedoboz|kulcs
+Kotta|hangjegy
+Hangjegy|vonal
+Violinkulcs|vonalrendszer
+Metronóm|ütem
+Hangolás|ismétel
+Lejátszó|lista
+Lemezjátszó|tű
+Bakelit|barázda
+Kazetta|magnó
+CD|lemez
+MP3|fájl
+Spotify|streaming
+Playlist|lista
+Fülhallgató|kábel
+Hangfal|basszus
+Erősítő|hang
+Mikrofonállvány|színpad
+Dobverő|ritmus
+Plektrum|húr
+
+# Állatok
+Elefánt|ormány
+Zsiráf|nyak
+Oroszlán|sörény
+Tigris|csík
+Leopárd|folt
+Gepárd|gyors
+Jaguár|dzsungel
+Puma|hegy
+Hiéna|nevet
+Zebra|csíkos
+Víziló|folyó
+Krokodil|fogak
+Aligátor|mocsár
+Kígyó|sziszeg
+Piton|óriás
+Kobra|kapucni
+Gyík|farok
+Kaméleon|színváltó
+Teknős|páncél
+Béka|kuruttyol
+Varangy|szemölcs
+Szalamandra|tűz
+Medve|méz
+Jegesmedve|sark
+Pandamaci|bambusz
+Koala|eukaliptusz
+Kenguru|erszény
+Wombat|kocka
+Tasmán ördög|Ausztrália
+Farkas|üvölt
+Róka|ravasz
+Kutya|ugat
+Macska|dorombol
+Nyúl|répa
+Mókus|makk
+Sün|tüske
+Borz|barlang
+Vaddisznó|erdő
+Szarvas|agancs
+Őz|szelíd
+Jávorszarvas|agancs
+Rénszarvas|Mikulás
+Bölény|préri
+Bivaly|sár
+Tehén|tej
+Bika|vörös lepel
+Ló|patkó
+Szamár|fül
+Öszvér|keverék
+Teve|púp
+Láma|köpköd
+Alpaka|gyapjú
+Juh|gyapjú
+Kecske|szakáll
+Disznó|kan
+Csirke|tojás
+Kakas|kukorékol
+Tyúk|tojás
+Kacsa|tó
+Liba|lúd
+Pulyka|hálaadás
+Galamb|béke
+Veréb|kicsi
+Szarka|csillog
+Varjú|fekete
+Holló|Edgar Poe
+Sas|karmok
+Sólyom|vadászat
+Bagoly|éjszaka
+Fecske|nyár
+Gólya|fészek
+Flamingó|rózsaszín
+Pelikán|csőr
+Hattyú|tó
+Páva|dísztoll
+Papagáj|beszél
+Pingvin|jég
+Strucc|futó
+Kolibri|szárny
+Kakukk|óra
+Harkály|fa
+Fürj|tojás
+Fácán|erdő
+Delfin|hullám
+Bálna|óceán
+Cápa|uszony
+Rája|lapos
+Polip|csáp
+Medúza|csalán
+Rák|olló
+Homár|piros
+Garnéla|rózsaszín
+Kagyló|gyöngy
+Csiga|ház
+Tengeri csillag|öt
+Tengeri csikó|ló
+Aranyhal|tál
+Ponty|tó
+Harcsa|bajusz
+Csuka|ragadozó
+Pisztráng|patak
+Lazac|folyó
+Tonhal|konzerv
+Angolna|csúszós
+Hering|sós
+Piranha|fogak
+Bohóchal|Nemo
+Pillangó|szárny
+Méh|méz
+Darázs|csípés
+Hangya|kolónia
+Szúnyog|vérszívó
+Légy|zümmög
+Bogár|páncél
+Katica|pöttyös
+Szöcske|ugrik
+Tücsök|ciripel
+Pók|háló
+Skorpió|fullánk
+Csótány|konyha
+Hernyó|selyem
+Lepke|virág
+Szitakötő|tó
+Cet|nagy
+Mormota|tél
+Hód|gát
+Vidra|folyó
+Görény|szag
+Menyét|apró
+Hörcsög|kerék
+Tengerimalac|házi
+Patkány|csatorna
+Egér|sajt
+Denevér|barlang
+Majom|banán
+Gorilla|mellkas
+Csimpánz|majom
+Orángután|vörös
+Pávián|pofa
+Lajhár|lassú
+Hangyász|nyelv
+Armadillo|páncél
+Tapír|orr
+Vízidisznó|folyó
+Zebu|púp
+Jak|Tibet
+Dingó|vad
+Hermelin|hó
+Nyérc|bunda
+Zerge|szikla
+Vadmacska|erdő
+Hiúz|fültő
+Gazella|gyors
+Antilop|szavanna
+Gnú|vándorlás
+Vízibivaly|rizs
+Muflon|csavart
+
+# Ételek
+Gulyásleves|kondér
+Halászlé|Baja
+Paprikás csirke|nokedli
+Pörkölt|hagyma
+Töltött káposzta|savanyú
+Rántott hús|bundázott
+Lángos|olaj
+Kürtőskalács|parázs
+Palacsinta|lekvár
+Gundel palacsinta|dió
+Somlói galuska|kakaó
+Dobostorta|karamell
+Rigó Jancsi|csoki
+Eszterházy torta|diós
+Flódni|zsidó
+Túrós csusza|szalonna
+Rakott krumpli|tojás
+Lecsó|paprika
+Főzelék|tésztás
+Hortobágyi palacsinta|húsos
+Bableves|csülök
+Húsleves|cérnametélt
+Gyümölcsleves|hideg
+Hagymaleves|sajt
+Krémleves|turmix
+Paradicsomleves|tészta
+Kolbász|füstölt
+Szalámi|Pick
+Disznótoros|hurka
+Hurka|vér
+Sült kolbász|mustár
+Pogácsa|sajtos
+Kifli|reggeli
+Zsemle|pék
+Kenyér|kovász
+Bagett|francia
+Croissant|vaj
+Szendvics|szelet
+Hot dog|virsli
+Hamburger|zsemle
+Sajtburger|olvadt
+Sült krumpli|ketchup
+Chips|ropogós
+Popcorn|mozi
+Pizza|olasz
+Spagetti|bolognai
+Carbonara|tojás
+Lasagne|rétegek
+Rizottó|olasz rizs
+Gnocchi|krumpli
+Tortellini|töltött
+Ravioli|töltelék
+Tiramisu|kávé
+Panna cotta|tej
+Gelato|olasz fagyi
+Espresso|olasz
+Cappuccino|hab
+Latte|tej
+Sushi|pálcika
+Ramen|tészta
+Tempura|rántott
+Wasabi|csípős
+Gyoza|gombóc
+Pad Thai|wok
+Curry|fűszer
+Naan|indiai
+Tandoori|agyag
+Kebab|nyárs
+Gyros|pita
+Falafel|csicseriborsó
+Hummusz|krém
+Taco|tortilla
+Burrito|tekercs
+Nachos|sajt
+Guacamole|avokádó
+Quesadilla|sajtos
+Enchilada|chili
+Paella|tenger
+Gazpacho|hideg
+Tortilla|spanyol
+Sangria|gyümölcs
+Fish and chips|angol
+Pite|gyümölcs
+Muffin|csokis
+Brownie|csokoládé
+Sajttorta|krémsajt
+Fánk|lekvár
+Tejbegríz|kakaó
+Túrógombóc|zsemlemorzsa
+Szilvásgombóc|szilva
+Nudli|mák
+Mákos guba|karácsony
+Bejgli|diós
+Szaloncukor|fenyő
+Mézeskalács|díszes
+Palacsintatorta|tészta
+Fagylalt|gombóc
+Jégkrém|nyár
+Csokoládé|kakaó
+Nutella|mogyoró
+Gumicukor|medve
+Nyalóka|pálcika
+Rágógumi|rágni
+Müzli|reggeli
+Tojásrántotta|tepsi
+Tükörtojás|serpenyő
+Omlett|tojás
+Palacsinta sós|sonka
+Tarhonya|sült
+Galuska|nokedli
+Nokedli|serpenyő
+Tészta|víz
+Rizs|szem
+Burgonya|gumó
+Pürékrumpli|krémes
+Hasábburgonya|olaj
+Savanyúság|ecet
+Káposztasaláta|tál
+Uborkasaláta|ecetes
+Paradicsomsaláta|nyári
+Görögsaláta|feta
+Cézársaláta|krutonnal
+Tonhalsaláta|konzerv
+Majonéz|tojás
+Ketchup|paradicsom
+Mustár|sárga
+Tartármártás|hal
+Lekvár|befőtt
+Méz|méhek
+Joghurt|tej
+Kefir|savanykás
+Sajt|lyukas
+Mozzarella|olasz
+Parmezán|reszelt
+Trappista|szelet
+Túró|rudi
+Túró Rudi|csokis
+Tejföl|kanál
+Vaj|kenyér
+Margarin|kenhető
+Tej|tehén
+Tea|csésze
+Kávé|bab
+Limonádé|citrom
+Narancslé|préselt
+Szörp|víz
+Kóla|buborék
+Sör|hab
+Bor|szőlő
+Tokaji aszú|édes
+Pálinka|gyümölcs
+Unicum|keserű
+Pezsgő|durranás
+Koktél|jég
+Mojito|menta
+Rántotta|reggeli
+Lángossütő|tészta
+Hamburger menü|üdítő
+Kebab tál|salátával
+Gyümölcssaláta|vegyes
+Smoothie|turmix
+Bundáskenyér|tojás
+Melegszendvics|sajt
+Pirítós|kenyér
+Zabkása|reggeli
+Granola|ropogós
+Kukoricapehely|tej
+Pudding|vaníliás
+Zselé|kocsonyás
+Kocsonya|aszpik
+Rántott sajt|tartár
+Rántott gomba|panír
+Töltött paprika|paradicsomos
+Töltött tojás|majonéz
+Zöldségleves|répa
+Gombaleves|erdei
+Sóskafőzelék|spenót
+Spenót|zöld
+Brokkoli|zöld fa
+Karfiol|fehér
+Sütőtök|Halloween
+Sült tök|édes
+Kukorica|csutka
+Padlizsán|lila
+Cukkini|zöld
+Paradicsom|piros
+Paprika|töltött
+Uborka|savanyú
+Répa|nyúl
+Sárgarépa|narancs
+Krumpli|gumó
+Hagyma|könny
+Fokhagyma|illatos
+Gomba|erdő
+Avokádó|zöld
+Alma|fa
+Körte|alakja
+Banán|sárga
+Narancs|citrus
+Citrom|savanyú
+Eper|piros
+Málna|tüske
+Szeder|bokor
+Cseresznye|szár
+Meggy|savanykás
+Szilva|kék
+Barack|bársony
+Dinnye|nyár
+Szőlő|fürt
+Ananász|trópusi
+Kivi|zöld
+Mangó|trópusi
+Mogyoró|dió
+Dió|törés
+Mandula|marcipán
+Pisztácia|zöld
+Földimogyoró|vaj
+Mák|kék
+Szezámmag|zsemle
