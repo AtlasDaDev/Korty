@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>KORTY – Én még soha</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== PARTY POP téma – ide írd át a színeket / betűt, ha a végleges look más ===== */
+:root{
+  --bg:#FFD60A; --ink:#111; --card:#fff; --pink:#FF4F9A; --blue:#3DA5FF; --green:#2FD36B; --red:#FF3B30; --orange:#FF9F1C;
+  --b:3px; --shadow:5px 5px 0 var(--ink); --r:18px;
+  --font-display:'Lilita One','Arial Rounded MT Bold',system-ui,sans-serif;
+  --font-body:'Nunito',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);background-image:radial-gradient(rgba(0,0,0,.09) 2px,transparent 2px);background-size:22px 22px;color:var(--ink);font-family:var(--font-body);font-weight:800;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+#app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 14px calc(14px + env(safe-area-inset-bottom))}
+h1,h2,h3,.disp{font-family:var(--font-display);font-weight:400;letter-spacing:.5px;margin:0}
+.card{background:var(--card);border:var(--b) solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin:10px 0}
+.card.tilt1{transform:rotate(-1deg)}.card.tilt2{transform:rotate(1deg)}
+.card.pink{background:var(--pink)}.card.blue{background:var(--blue)}.card.green{background:var(--green)}.card.red{background:var(--red);color:#fff}.card.orange{background:var(--orange)}
+.btn{font-family:var(--font-display);font-size:22px;border:var(--b) solid var(--ink);border-radius:var(--r);background:#fff;color:var(--ink);padding:12px 18px;box-shadow:var(--shadow);cursor:pointer;width:100%;transition:transform .06s,box-shadow .06s}
+.btn:active:not(:disabled){transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.pink{background:var(--pink)}.btn.blue{background:var(--blue)}.btn.green{background:var(--green)}.btn.red{background:var(--red);color:#fff}.btn.sm{font-size:16px;padding:8px 12px;width:auto;box-shadow:3px 3px 0 var(--ink)}
+.row{display:flex;gap:10px;align-items:center}.row.wrap{flex-wrap:wrap}.grow{flex:1}.center{text-align:center}.muted{opacity:.7}
+input[type=text]{font-family:var(--font-body);font-weight:900;font-size:20px;border:var(--b) solid var(--ink);border-radius:14px;padding:12px;width:100%;background:#fff;text-transform:none}
+input.code{text-transform:uppercase;letter-spacing:6px;text-align:center}
+.chip{display:inline-flex;gap:6px;align-items:center;background:#fff;border:var(--b) solid var(--ink);border-radius:999px;padding:4px 12px 4px 6px;font-size:15px;box-shadow:2px 2px 0 var(--ink)}
+.chip .e{font-size:20px}.chip.off{opacity:.4}.chip.done{background:var(--green)}
+.emojis{display:flex;gap:8px;overflow-x:auto;padding:6px 2px}
+.emojis button{font-size:28px;border:var(--b) solid var(--ink);border-radius:14px;background:#fff;padding:4px 8px;cursor:pointer;flex:none}
+.emojis button.sel{background:var(--pink);transform:rotate(-6deg)}
+#top{flex-wrap:wrap;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0 2px}
+.badge{font-family:var(--font-display);background:#fff;border:var(--b) solid var(--ink);border-radius:999px;padding:4px 12px;font-size:16px;box-shadow:2px 2px 0 var(--ink)}
+.badge.hot{background:var(--red);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.tbar{height:16px;border:var(--b) solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;margin:8px 0}
+.tbar i{display:block;height:100%;background:var(--pink);width:100%}
+.stakes{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:12px;margin:10px 0}
+.stakes .btn{font-size:34px;padding:18px 6px}
+.stakes .btn small{display:block;font-size:14px;font-family:var(--font-body);font-weight:900}
+.big{font-size:30px;padding:22px 14px}
+/* repülés */
+.flight{flex:1;display:flex;flex-direction:column}
+.mult{font-family:var(--font-display);font-size:min(24vw,120px);line-height:1;text-align:center;margin-top:6px;text-shadow:4px 4px 0 #fff}
+.mult.crash{color:var(--red);animation:shake .5s}
+.sky{flex:1;min-height:220px;border:var(--b) solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);margin:10px 0;background:repeating-conic-gradient(from 0deg at 50% 100%,#8fd3ff 0 10deg,#b8e4ff 10deg 20deg);position:relative;overflow:hidden}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%}
+@keyframes blink{50%{opacity:.15}}
+.blink{animation:blink 1s steps(2,start) infinite}
+.late{color:var(--red)}
+.shake{animation:shake .5s}
+@keyframes shake{20%{transform:translate(-8px,4px)}40%{transform:translate(8px,-4px)}60%{transform:translate(-6px,-3px)}80%{transform:translate(6px,3px)}}
+.step{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:2px dashed rgba(0,0,0,.2)}
+.step:last-child{border:0}.step .n{font-family:var(--font-display);font-size:26px;min-width:30px;text-align:center}
+.step button{font-family:var(--font-display);font-size:24px;width:42px;height:42px;border:var(--b) solid var(--ink);border-radius:12px;background:#fff;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.list{max-height:46vh;overflow:auto}
+.lb{display:flex;gap:10px;align-items:center;padding:5px 0;border-bottom:2px dashed rgba(0,0,0,.2)}.lb:last-child{border:0}.lb .pos{font-family:var(--font-display);width:26px}
+.demo{background:var(--ink);color:var(--bg);font-size:12px;text-align:center;padding:4px;margin:0 -14px;font-weight:900}
+.logo{font-size:56px;text-align:center;margin-top:18px;text-shadow:4px 4px 0 #fff;transform:rotate(-3deg)}
+.err{background:var(--red);color:#fff;border:var(--b) solid var(--ink);border-radius:12px;padding:8px 12px;margin:8px 0}
+a{color:inherit}
+.stmt{font-family:var(--font-display);font-size:30px;line-height:1.2;margin:10px 0 6px}
+.ansrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.ansrow .btn{font-size:26px;padding:18px 8px;line-height:1.15}
+.btn.lvl{display:flex;justify-content:space-between;align-items:center;font-size:20px;margin:8px 0;padding:10px 14px}
+.btn.lvl.off{opacity:.5;background:#ddd}
+.btn.lvl.dark{background:#111;color:#fff}.btn.lvl.orange{background:var(--orange)}.btn.lvl.red{background:var(--red);color:#fff}.btn.lvl.green{background:var(--green)}
+.btn.lvl small{font-family:var(--font-body);font-size:12px;border:2px solid currentColor;border-radius:6px;padding:1px 5px}
+.card.orange{background:var(--orange)}
+</style>
+</head>
+<body>
+<div id="app"><div id="top"></div><div id="screen"></div></div>
+
+<script type="module">
+/* =====================================================================
+   KORTY – Én még soha (többtelefonos, végtelen ivós játék)
+   Szintek: Bemelegítés / Pimasz / Merész / Tabu – a mondatok a .txt fájlokban vannak.
+   ===================================================================== */
+const FIREBASE_CONFIG = {
+  databaseURL: "https://korty-1d77b-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "korty-1d77b"
+};
+const GAME = 'enm', VER = 1;
+const IDLE_MS = 15 * 60 * 1000;          // ennyi inaktivitás után bezár (és törlődik) a szoba
+const END_GRACE = 20000;                 // befejezés után ennyi ideig látszik még a végeredmény
+const T_ANS = 30000, T_REV = 60000;      // válaszidő / ennyi után magától lép tovább a felfedés
+const EMOJIS = ['😎','🤪','🥳','😈','🦄','🐸','🦊','🐼','🐙','🦖','🍕','🌶️','👽','🤡','🧙','🦸','🐯','🐵','🦁','🐧','🍺','🔥','💀','🎩'];
+// a..b: a szint hol szerepel a pakli "haladásában" (átfedéssel → fokozatos, de nem robbanásszerű az emelkedés)
+const LV = [
+  { k: 'w', file: 'bemelegites', name: 'Bemelegítés', ico: '🟢', cls: 'green', a: 0,   b: .16 },
+  { k: 'p', file: 'pimasz',      name: 'Pimasz',      ico: '🟡', cls: 'orange', a: .08, b: .52 },
+  { k: 'm', file: 'meresz',      name: 'Merész',      ico: '🔴', cls: 'red', a: .38, b: .88 },
+  { k: 't', file: 'tabu',        name: 'Tabu',        ico: '⚫', cls: 'dark', a: .70, b: 1 }
+];
+const LVK = Object.fromEntries(LV.map(l => [l.k, l]));
+const DEFAULT_LEVELS = { w: true, p: true, m: true, t: false };
+
+
+async function sha(s){
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+const rndSeed = () => { const a = new Uint32Array(4); crypto.getRandomValues(a); return [...a].map(x => x.toString(36)).join(''); };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+
+/* ---------- Adatréteg: Firebase vagy helyi demó ---------- */
+const Local = (() => {
+  const KEY = 'korty_demo_db', listeners = new Set();
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const save = t => localStorage.setItem(KEY, JSON.stringify(t));
+  const parts = p => p.split('/').filter(Boolean);
+  const getAt = (t, p) => { let c = t; for (const k of parts(p)) { if (c == null || typeof c !== 'object') return null; c = c[k]; } return c === undefined ? null : c; };
+  const setAt = (t, p, v) => {
+    const ks = parts(p); let c = t;
+    for (let i = 0; i < ks.length - 1; i++) { if (c[ks[i]] == null || typeof c[ks[i]] !== 'object') c[ks[i]] = {}; c = c[ks[i]]; }
+    if (v === null || v === undefined) delete c[ks[ks.length - 1]]; else c[ks[ks.length - 1]] = v;
+  };
+  function fire(){
+    const t = load();
+    listeners.forEach(l => { const v = getAt(t, l.path), s = JSON.stringify(v); if (s !== l.last) { l.last = s; l.cb(v === null ? null : JSON.parse(s)); } });
+  }
+  addEventListener('storage', e => { if (e.key === KEY) fire(); });
+  return {
+    demo: true,
+    now: () => Date.now(),
+    async get(p){ return getAt(load(), p); },
+    async set(p, v){ const t = load(); setAt(t, p, v); save(t); fire(); },
+    async update(p, m){ const t = load(); for (const [k, v] of Object.entries(m)) setAt(t, p + '/' + k, v); save(t); fire(); },
+    onValue(p, cb){ const l = { path: p, cb, last: undefined }; listeners.add(l); setTimeout(() => { const v = getAt(load(), p); l.last = JSON.stringify(v); cb(v); }, 0); return () => listeners.delete(l); },
+    presence(p){
+      let alive = true;
+      this.set(p, true);
+      const off = () => { if (!alive) return; const t = load(); setAt(t, p, false); save(t); };
+      const show = () => { if (alive) this.set(p, true); };
+      addEventListener('pagehide', off); addEventListener('beforeunload', off); addEventListener('pageshow', show);
+      const iv = setInterval(() => { if (!document.hidden) show(); }, 2000);   // demó: ha a pagehide tévesen lekapcsolna
+      return () => { alive = false; clearInterval(iv); removeEventListener('pagehide', off); removeEventListener('beforeunload', off); removeEventListener('pageshow', show); };
+    }
+  };
+})();
+
+async function makeFirebase(cfg){
+  const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+  const F = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js');
+  const d = F.getDatabase(initializeApp(cfg));
+  let offset = 0, ready = false;
+  F.onValue(F.ref(d, '.info/serverTimeOffset'), s => { offset = s.val() || 0; ready = true; });
+  return {
+    demo: false,
+    now: () => Date.now() + offset,
+    isReady: () => ready,
+    get: async p => (await F.get(F.ref(d, p))).val(),
+    set: (p, v) => F.set(F.ref(d, p), v),
+    update: (p, m) => F.update(F.ref(d, p), m),
+    onValue: (p, cb) => F.onValue(F.ref(d, p), s => cb(s.val())),
+    presence(p){
+      const r = F.ref(d, p);
+      const unsub = F.onValue(F.ref(d, '.info/connected'), s => {
+        if (s.val() === true) F.onDisconnect(r).set(false).then(() => F.set(r, true));
+      });
+      return () => { unsub(); F.onDisconnect(r).cancel(); };   // bezárt szoba után ne jöjjön létre szellem-adat
+    }
+  };
+}
+let DB = Local;
+
+/* ---------- Pakli: minden telefonon ugyanaz (közös mag + ugyanazok a fájlok) ---------- */
+let TEXT = null;
+async function loadText(){
+  if (TEXT) return TEXT;
+  const o = {};
+  await Promise.all(LV.map(async l => {
+    const r = await fetch(`${l.file}.txt?v=${VER}`);
+    if (!r.ok) throw new Error(l.file + ' ' + r.status);
+    o[l.k] = (await r.text()).split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  }));
+  return TEXT = o;
+}
+function mulberry32(a){ return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function hashSeed(s){ let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function buildDeck(meta){
+  const rnd = mulberry32(hashSeed(meta.seed)), items = [];
+  for (const l of LV){
+    if (!(meta.levels || {})[l.k]) continue;
+    TEXT[l.k].forEach((t, i) => items.push({ k: l.k, i, t, s: meta.mode === 'mix' ? rnd() : l.a + rnd() * (l.b - l.a) }));
+  }
+  return items.sort((x, y) => x.s - y.s || (x.k < y.k ? -1 : x.k > y.k ? 1 : x.i - y.i));
+}
+function deckCount(levels){ return TEXT ? LV.reduce((n, l) => n + (levels[l.k] ? TEXT[l.k].length : 0), 0) : 0; }
+function ensureDeck(){
+  const m = S.meta; if (!m || !m.seed || !TEXT) return;
+  const key = m.seed + '|' + m.mode + '|' + LV.map(l => (m.levels || {})[l.k] ? 1 : 0).join('');
+  if (S.deckKey !== key){ S.deck = buildDeck(m); S.deckKey = key; }
+}
+
+/* ---------- Állapot ---------- */
+const emptyCur = () => ({ answers: {}, result: null, skipped: false });
+const S = {
+  room: null, pid: null, name: '', emoji: '', err: '',
+  meta: null, players: {}, round: null, stats: {},
+  cur: emptyCur(), curN: -1, curReady: false, deck: [], deckKey: '',
+  acted: new Set(), unsubs: [], curUnsub: null, hostGoneSince: 0, screenKey: '',
+  closed: null, hadMeta: false, lastPhase: '', lastTouch: 0, presOff: null, snap: null, warnShown: false, idleEnd: 0, enteredAt: 0, textErr: ''
+};
+const R = p => `rooms/${S.room}/${p}`;
+const isHost = () => S.meta && S.meta.hostId === S.pid;
+const expired = m => !!(m && m.lastActive && DB.now() - m.lastActive > IDLE_MS);
+const closeRoomNow = code => DB.set('rooms/' + code, null);
+function touch(force){
+  if (!S.room || S.closed || !S.meta) return;
+  const now = DB.now(); if (!force && now - S.lastTouch < 15000) return;
+  S.lastTouch = now; DB.set(R('meta/lastActive'), now);
+}
+const st = id => S.stats[id] || { yes: 0, lone: 0 };
+function rankRows(){
+  return Object.entries(S.players).map(([id, p]) => ({ id, name: p.name, emoji: p.emoji, yes: st(id).yes, lone: st(id).lone }))
+    .sort((a, b) => b.yes - a.yes || b.lone - a.lone);
+}
+const hostedList = () => { try { return JSON.parse(localStorage.getItem('korty_hosted') || '[]'); } catch { return []; } };
+const rememberHosted = code => localStorage.setItem('korty_hosted', JSON.stringify([...hostedList().filter(x => x !== code), code].slice(-10)));
+async function sweepHosted(){
+  const keep = [];
+  for (const c of hostedList()){
+    if (c === S.room){ keep.push(c); continue; }
+    try {
+      const m = await DB.get(`rooms/${c}/meta`);
+      if (!m) continue;
+      if (expired(m)){ await closeRoomNow(c); continue; }
+      keep.push(c);
+    } catch { keep.push(c); }
+  }
+  localStorage.setItem('korty_hosted', JSON.stringify(keep));
+}
+const nm = pid => S.players[pid] ? S.players[pid].name : '???';
+const em = pid => S.players[pid] ? S.players[pid].emoji : '❔';
+let pendDirty = false;
+function dirty(){ if (pendDirty) return; pendDirty = true; requestAnimationFrame(() => { pendDirty = false; render(); }); }
+function onlineIds(){ return Object.entries(S.players).filter(([, p]) => p.online !== false).map(([id]) => id); }
+const roundUpd = o => { const m = {}; for (const [k, v] of Object.entries(o)) m['round/' + k] = v; return m; };
+
+/* ---------- Csatlakozás ---------- */
+const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const genCode = () => Array.from({ length: 4 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join('');
+
+async function createRoom(){
+  for (let i = 0; i < 6; i++){
+    const code = genCode();
+    if (!(await DB.get(`rooms/${code}/meta`))){
+      await DB.set(`rooms/${code}`, {
+        meta: { game: GAME, hostId: S.pid, createdAt: DB.now(), lastActive: DB.now(), levels: DEFAULT_LEVELS, mode: 'esc' },
+        round: { n: 0, phase: 'lobby', phaseAt: DB.now() }
+      });
+      rememberHosted(code);
+      return enter(code);
+    }
+  }
+  S.err = 'Nem sikerült szobát létrehozni.'; dirty();
+}
+async function joinRoom(code){
+  code = (code || '').toUpperCase().trim();
+  if (code.length !== 4){ S.err = 'A szobakód 4 karakter.'; return dirty(); }
+  const meta = await DB.get(`rooms/${code}/meta`);
+  if (!meta){ S.err = 'Nincs ilyen szoba.'; return dirty(); }
+  if (meta.game !== GAME){ S.err = 'Ez egy másik játék szobakódja – válaszd a megfelelő játékot a játékválasztóban.'; return dirty(); }
+  if (expired(meta)){ await closeRoomNow(code); S.err = 'A szoba lejárt (15 perc inaktivitás után bezárt).'; return dirty(); }
+  if ((await DB.get(`rooms/${code}/round/phase`)) === 'ended'){ S.err = 'Ez a játék már véget ért.'; return dirty(); }
+  enter(code);
+}
+async function enter(code){
+  S.room = code; S.err = '';
+  localStorage.setItem('korty_last_enm', JSON.stringify({ room: code, pid: S.pid }));
+  localStorage.setItem('korty_profile', JSON.stringify({ name: S.name, emoji: S.emoji, pid: S.pid }));
+  const old = await DB.get(R('players/' + S.pid));
+  await DB.set(R('players/' + S.pid), { name: S.name, emoji: S.emoji, joinedAt: old?.joinedAt ?? DB.now(), online: true });
+  S.presOff = DB.presence(R(`players/${S.pid}/online`));
+  S.enteredAt = Date.now();
+  history.replaceState(null, '', '?room=' + code);
+  subscribe();
+  S.meta = await DB.get(R('meta')); touch(true);
+  try { navigator.wakeLock?.request('screen').catch(() => {}); } catch {}
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) try { navigator.wakeLock?.request('screen').catch(() => {}); } catch {} });
+  dirty();
+}
+async function leave(){
+  localStorage.removeItem('korty_last_enm');
+  S.unsubs.forEach(u => u()); S.curUnsub && S.curUnsub();
+  if (!S.closed){
+    try {
+      const others = Object.entries(S.players).filter(([id, p]) => id !== S.pid && p.online !== false).length;
+      await Promise.race([others ? DB.set(R(`players/${S.pid}/online`), false) : closeRoomNow(S.room), new Promise(r => setTimeout(r, 800))]);
+    } catch {}
+  }
+  if (S.presOff) S.presOff();
+  location.href = '../';
+}
+function subscribe(){
+  const on = (p, cb) => S.unsubs.push(DB.onValue(R(p), v => { cb(v); dirty(); }));
+  on('meta', v => { if (v) S.hadMeta = true; else if (S.hadMeta && !S.closed) onClosed(); S.meta = v; ensureDeck(); });
+  on('players', v => S.players = v || {});
+  on('stats', v => S.stats = v || {});
+  on('round', v => {
+    if (v) S.lastPhase = v.phase;
+    S.round = v;
+    if (v && v.n !== S.curN) subCur(v.n);
+  });
+}
+function subCur(n){
+  S.curUnsub && S.curUnsub();
+  S.curN = n; S.curReady = false; S.cur = emptyCur();
+  S.curUnsub = DB.onValue(R('rounds/r' + n), v => { S.cur = Object.assign(emptyCur(), v || {}); S.curReady = true; dirty(); });
+}
+function onClosed(){
+  S.closed = S.lastPhase === 'ended' ? 'host' : 'idle';
+  S.unsubs.forEach(u => u()); S.unsubs = []; if (S.curUnsub) S.curUnsub(); S.curUnsub = null;
+  if (S.presOff) S.presOff(); S.presOff = null;
+  localStorage.removeItem('korty_last_enm');
+  localStorage.setItem('korty_hosted', JSON.stringify(hostedList().filter(x => x !== S.room)));
+  dirty();
+}
+function idleCheck(){
+  const m = S.meta; if (!m || !m.lastActive || S.closed) return;
+  if (DB.isReady && !DB.isReady()) return;
+  if (Date.now() - S.enteredAt < 5000) return;
+  const left = IDLE_MS - (DB.now() - m.lastActive);
+  S.idleEnd = m.lastActive + IDLE_MS;
+  if (left <= 0){ closeRoomNow(S.room); return; }
+  const w = left < 120000; if (w !== S.warnShown){ S.warnShown = w; dirty(); }
+}
+function migrateHost(){
+  const m = S.meta; if (!m || !S.round) return;
+  const h = S.players[m.hostId];
+  if (h && h.online !== false){ S.hostGoneSince = 0; return; }
+  if (!S.hostGoneSince) S.hostGoneSince = Date.now();
+  if (Date.now() - S.hostGoneSince < 5000) return;
+  const cand = Object.entries(S.players).filter(([, p]) => p.online !== false)
+    .sort((a, b) => (a[1].joinedAt - b[1].joinedAt) || (a[0] < b[0] ? -1 : 1))[0];
+  if (cand && cand[0] === S.pid){ S.hostGoneSince = 0; DB.set(R('meta/hostId'), S.pid); }
+}
+
+/* ---------- Játékos-akciók ---------- */
+function answer(a){
+  touch();
+  const r = S.round; if (!r || r.phase !== 'answer') return;
+  S.cur.answers[S.pid] = a; dirty();
+  DB.set(R(`rounds/r${r.n}/answers/${S.pid}`), a);
+  if (navigator.vibrate) navigator.vibrate(25);
+}
+const setLevel = (k, on) => { touch(true); DB.set(R(`meta/levels/${k}`), on); };
+function toggleLevel(k){
+  const cur = !!((S.meta.levels || {})[k]);
+  if (k === 't' && !cur && !confirm('⚫ A Tabu szint 18 éven felülieknek való, és elég pikáns. Mindenki elmúlt 18 a társaságban?')) return;
+  setLevel(k, !cur);
+}
+const setMode = m => { touch(true); DB.set(R('meta/mode'), m); };
+
+/* ---------- Host: a menet léptetése ---------- */
+async function hostStart(){
+  touch(true);
+  const lv = S.meta.levels || {};
+  if (!LV.some(l => lv[l.k])) return;
+  await DB.update(R(''), { 'meta/seed': rndSeed(), 'meta/startedAt': DB.now(), 'stats': null, ...roundUpd({ n: 1, phase: 'answer', phaseAt: DB.now(), dur: T_ANS }) });
+}
+async function hostEnd(reason){ await DB.update(R(''), roundUpd({ phase: 'ended', phaseAt: DB.now(), why: reason || 'host' })); }
+async function nextRound(){
+  const r = S.round; if (!r) return;
+  if (r.n >= S.deck.length) return hostEnd('out');
+  await DB.update(R(''), { ['rounds/r' + (r.n - 1)]: null, ...roundUpd({ n: r.n + 1, phase: 'answer', phaseAt: DB.now(), dur: T_ANS }) });
+}
+async function doReveal(){
+  const r = S.round, yes = [], no = [];
+  for (const [pid, p] of Object.entries(S.players)){
+    const a = S.cur.answers[pid];
+    if (a === 'y') yes.push(pid); else if (a === 'n') no.push(pid);
+    else if (p.online !== false) no.push(pid);              // aki nem válaszolt, "még soha"-nak számít
+  }
+  const upd = { ['rounds/r' + r.n + '/result']: { yes, no }, ...roundUpd({ phase: 'reveal', phaseAt: DB.now(), dur: T_REV }) };
+  for (const pid of yes){ const s = st(pid); upd[`stats/${pid}`] = { yes: s.yes + 1, lone: s.lone + (yes.length === 1 ? 1 : 0) }; }
+  await DB.update(R(''), upd);
+}
+async function hostTick(){
+  const r = S.round; if (!r) return;
+  migrateHost();
+  if (!isHost() || !S.curReady || S.curN !== r.n) return;
+  const key = `${r.n}:${r.phase}`; if (S.acted.has(key)) return;
+  const now = DB.now();
+  const act = async fn => { S.acted.add(key); try { await fn(); } catch (e){ S.acted.delete(key); console.error(e); } };
+  if (r.phase === 'answer'){
+    if (!S.deck.length) return;
+    const on = onlineIds(), all = on.length && on.every(id => S.cur.answers[id]);
+    if (all || now >= r.phaseAt + r.dur) await act(doReveal);
+  }
+  else if (r.phase === 'reveal'){ if (now >= r.phaseAt + r.dur) await act(nextRound); }
+  else if (r.phase === 'ended'){ if (now >= r.phaseAt + END_GRACE) await act(() => closeRoomNow(S.room)); }
+}
+
+/* ---------- Megjelenítés ---------- */
+function render(){
+  if (S.closed){ $('#top').innerHTML = ''; $('#screen').innerHTML = vClosed(); S.screenKey = 'closed'; bind(); return; }
+  if (S.room && S.meta && S.round) S.snap = rankRows();
+  renderTop();
+  const r = S.round;
+  let key, html = '';
+  if (!S.room){ key = 'join'; html = vJoin(); }
+  else if (!r || !S.meta){ key = 'load'; html = '<div class="card center disp">Betöltés…</div>'; }
+  else if (r.phase === 'lobby'){ key = 'lobby'; html = vLobby(); }
+  else if (S.textErr){ key = 'err'; html = `<div class="card red center"><div class="disp" style="font-size:24px">Nem sikerült betölteni a mondatokat 😕</div><div>${esc(S.textErr)}</div></div>`; }
+  else if (r.phase === 'answer'){ key = 'ans'; html = vAnswer(); }
+  else if (r.phase === 'reveal'){ key = 'rev'; html = vReveal(); }
+  else if (r.phase === 'ended'){ key = 'end'; html = vEnd(); }
+  $('#screen').innerHTML = html; bind();
+  S.screenKey = key;
+}
+function renderTop(){
+  const t = $('#top');
+  if (!S.room){ t.innerHTML = DB.demo ? '<div class="demo grow">DEMÓ MÓD – több böngészőfülön próbálhatod ki (Firebase nincs beállítva)</div>' : ''; return; }
+  const me = st(S.pid).yes;
+  t.innerHTML = `<span class="badge">🙈 ${S.room}</span>
+    <span class="badge">🥃 Eddig: ${me}</span>
+    <div style="width:100%;display:flex;gap:8px;justify-content:flex-end;margin-top:2px">
+      ${isHost() && S.round && !['lobby', 'ended'].includes(S.round.phase) ? '<button class="btn sm red" id="endg">🏁 Játék befejezése</button>' : ''}
+      <button class="btn sm" id="exit">🚪 Kilépés</button></div>
+    ${S.warnShown ? `<div class="badge hot" style="width:100%;text-align:center;margin-top:4px">⚠️ Inaktivitás miatt a szoba <span data-cd data-end="${S.idleEnd}">2:00</span> múlva bezár – nyomj bármit!</div>` : ''}`;
+  const eg = $('#endg'); if (eg) eg.onclick = () => { if (confirm('Biztosan befejezed a játékot? A szoba bezárul és törlődik az adatbázisból.')) hostEnd(); };
+  $('#exit').onclick = () => { if (confirm('Biztosan kilépsz a játékból?')) leave(); };
+}
+function vJoin(){
+  const prof = JSON.parse(localStorage.getItem('korty_profile') || 'null') || {};
+  const q = new URLSearchParams(location.search).get('room') || '';
+  const em0 = S.emoji || prof.emoji || EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+  S.emoji = em0; S.name = S.name || prof.name || '';
+  return `<a href="../" style="display:inline-block;margin-top:10px;font-size:15px">← Játékválasztó</a>
+  <div class="logo disp" style="margin-top:4px">KORTY<br>🙈 ÉN MÉG SOHA</div>
+  <div class="card tilt1"><h3>Ki vagy te?</h3>
+    <input type="text" id="name" maxlength="14" placeholder="Becenév" value="${esc(S.name)}" style="margin:8px 0">
+    <div class="emojis">${EMOJIS.map(e => `<button data-e="${e}" class="${e === S.emoji ? 'sel' : ''}">${e}</button>`).join('')}</div>
+  </div>
+  ${S.err ? `<div class="err">${esc(S.err)}</div>` : ''}
+  <div class="card tilt2 pink"><button class="btn green" id="new">➕ Új szoba (te vagy a host)</button>
+    <div class="center disp" style="margin:10px 0">— vagy —</div>
+    <input type="text" class="code" id="code" maxlength="4" placeholder="KÓD" value="${esc(q.toUpperCase())}">
+    <button class="btn blue" id="joinb" style="margin-top:10px">Belépek</button></div>`;
+}
+function vLobby(){
+  const ps = Object.entries(S.players).sort((a, b) => a[1].joinedAt - b[1].joinedAt);
+  const link = location.origin + location.pathname + '?room=' + S.room;
+  const host = isHost(), lv = S.meta.levels || {}, total = deckCount(lv);
+  return `<div class="card tilt1 center"><div class="muted">Szobakód</div><div class="disp" style="font-size:64px;letter-spacing:8px">${S.room}</div>
+    <div class="row" style="justify-content:center;margin-top:6px"><button class="btn sm" id="copy">🔗 Link másolása</button></div>
+    ${DB.demo ? '' : `<img alt="" style="margin-top:10px;border:3px solid #111;border-radius:12px;width:150px;height:150px" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=6&data=${encodeURIComponent(link)}" onerror="this.remove()">`}
+  </div>
+  <div class="card"><h3>Játékosok (${ps.length})</h3><div class="row wrap list" style="margin-top:8px">
+    ${ps.map(([id, p]) => `<span class="chip ${p.online === false ? 'off' : ''}"><span class="e">${esc(p.emoji)}</span>${esc(p.name)}${id === S.meta.hostId ? ' 👑' : ''}</span>`).join('')}
+  </div></div>
+  <div class="card"><h3>Szintek</h3>
+    <div class="muted" style="font-size:14px;margin:2px 0 8px">${host ? 'Kapcsold ki, ami nem kell. A játék addig megy, amíg el nem fogynak a mondatok.' : 'A host állítja be, melyik szint legyen.'}</div>
+    ${LV.map(l => `<button class="btn lvl ${lv[l.k] ? l.cls : 'off'}" data-lv="${l.k}" ${host ? '' : 'disabled'}>
+      <span>${l.ico} ${l.name}${l.k === 't' ? ' <small>18+</small>' : ''}</span><span>${lv[l.k] ? 'BE' : 'KI'}${TEXT ? ` · ${TEXT[l.k].length}` : ''}</span></button>`).join('')}
+    <div class="row" style="margin-top:10px"><span class="grow">Sorrend</span>
+      <button class="btn sm ${S.meta.mode !== 'mix' ? 'pink' : ''}" data-mode="esc" ${host ? '' : 'disabled'}>📈 Fokozódó</button>
+      <button class="btn sm ${S.meta.mode === 'mix' ? 'pink' : ''}" data-mode="mix" ${host ? '' : 'disabled'}>🔀 Kevert</button></div>
+    <div class="center disp" style="margin-top:10px;font-size:22px">${total ? `Összesen ${total} mondat` : 'Válassz legalább egy szintet!'}</div>
+  </div>
+  ${host ? `<button class="btn green big" id="start" ${total ? '' : 'disabled'}>🚀 Indítás</button>`
+  : '<div class="card center disp">Várunk a hostra… 👑</div>'}
+  <button class="btn sm" id="leave" style="margin-top:14px">Kilépés</button>`;
+}
+function curItem(){ const r = S.round; return r && S.deck[r.n - 1]; }
+function lvChip(it){ const l = LVK[it.k]; return `<span class="badge" style="background:var(--${l.cls === 'dark' ? 'ink' : l.cls});${l.cls === 'dark' ? 'color:#fff' : ''}">${l.ico} ${l.name}</span>`; }
+function progress(r){ const tot = S.deck.length; return `<div class="muted center" style="font-size:13px">${r.n}. mondat / ${tot} · hátra: ${Math.max(0, tot - r.n)}</div>`; }
+function vAnswer(){
+  const r = S.round, it = curItem();
+  if (!it) return '<div class="card center disp">Betöltés…</div>';
+  const my = S.cur.answers[S.pid], on = onlineIds(), n = on.filter(id => S.cur.answers[id]).length;
+  return `<div class="card center tilt1" style="background:#fff">${lvChip(it)}
+      <div class="stmt">${esc(it.t)}</div>
+      <div class="tbar"><i data-timer data-end="${r.phaseAt + r.dur}" data-dur="${r.dur}"></i></div></div>
+    <div class="ansrow">
+      <button class="btn big ${my === 'y' ? 'red' : ''}" data-a="y">🥃<br>Én már<br>igen</button>
+      <button class="btn big ${my === 'n' ? 'green' : ''}" data-a="n">😇<br>Én még<br>soha</button></div>
+    <div class="center muted" style="font-size:14px;margin:4px 0">${my ? 'Válaszod titokban marad, amíg mindenki nem döntött. Még átválthatod.' : 'Légy őszinte – a többiek is az lesznek 😈'}</div>
+    <div class="card"><div class="muted" style="margin-bottom:6px">Döntött: ${n}/${on.length}</div>
+      <div class="row wrap">${on.map(id => `<span class="chip ${S.cur.answers[id] ? 'done' : ''}"><span class="e">${esc(em(id))}</span>${esc(nm(id))}${S.cur.answers[id] ? ' ✓' : ''}</span>`).join('')}</div></div>
+    ${isHost() ? '<button class="btn sm" id="hskip">⏭ Ezt a mondatot kihagyom</button>' : ''}
+    ${progress(r)}`;
+}
+function vReveal(){
+  const r = S.round, it = curItem(), res = S.cur.result;
+  if (!it || !res) return '<div class="card center disp">Felfedés…</div>';
+  const yes = res.yes || [], no = res.no || [], mine = yes.includes(S.pid), total = yes.length + no.length;
+  let banner = '';
+  if (yes.length === 1) banner = `<div class="card pink center tilt2"><div class="disp" style="font-size:30px">🎯 MAGÁNYOS BŰNÖS!</div>
+     <div style="font-size:22px">${esc(em(yes[0]))} <b>${esc(nm(yes[0]))}</b> egyedül csinálta.<br>Mesélj, különben dupla feles! 🎤</div></div>`;
+  else if (yes.length && yes.length === total && total > 2) banner = `<div class="card orange center tilt2"><div class="disp" style="font-size:30px">🍻 MINDENKI ISZIK!</div></div>`;
+  else if (!yes.length) banner = `<div class="card green center tilt2"><div class="disp" style="font-size:28px">😇 Senki nem csinálta – senki nem iszik</div></div>`;
+  const chips = ids => ids.map(id => `<span class="chip"><span class="e">${esc(em(id))}</span>${esc(nm(id))}${id === S.pid ? ' (te)' : ''}</span>`).join('') || '<span class="muted">senki</span>';
+  return `<div class="card center" style="background:#fff">${lvChip(it)}<div class="stmt" style="font-size:22px">${esc(it.t)}</div></div>
+    <div class="card ${mine ? 'red' : 'green'} center"><div class="disp" style="font-size:38px">${mine ? '🥃 Neked inni kell!' : '😇 Te tiszta vagy'}</div></div>
+    ${banner}
+    <div class="card"><h3>🥃 Isznak (${yes.length})</h3><div class="row wrap" style="margin-top:8px">${chips(yes)}</div></div>
+    <div class="card"><h3>😇 Még soha (${no.length})</h3><div class="row wrap" style="margin-top:8px">${chips(no)}</div></div>
+    <div class="tbar"><i data-timer data-end="${r.phaseAt + r.dur}" data-dur="${r.dur}"></i></div>
+    ${isHost() ? '<button class="btn green big" id="nextq">Következő mondat ›</button>' : '<div class="card center disp" style="font-size:20px">A host indítja a következőt… 👑</div>'}
+    ${progress(r)}`;
+}
+function statsRows(rows){
+  const maxY = Math.max(0, ...rows.map(x => x.yes)), minY = Math.min(...rows.map(x => x.yes)), maxL = Math.max(0, ...rows.map(x => x.lone));
+  return rows.map((x, i) => `<div class="lb"><span class="pos">${['🥇', '🥈', '🥉'][i] || (i + 1) + '.'}</span><span style="font-size:24px">${esc(x.emoji)}</span>
+    <span class="grow">${esc(x.name)}<br><small class="muted">${x.yes === maxY && maxY > 0 ? '😈 legnagyobb bűnös ' : ''}${x.yes === minY && rows.length > 1 && minY < maxY ? '😇 legártatlanabb ' : ''}${x.lone === maxL && maxL > 0 ? '🎯 magányos bűnös' : ''}</small></span>
+    <span class="disp">${x.yes} 🥃</span></div>`).join('');
+}
+function vEnd(){
+  const r = S.round, rows = rankRows(), out = r.why === 'out';
+  return `<div class="logo disp" style="font-size:44px">🏁 VÉGE</div>
+    ${out ? '<div class="card pink center"><div class="disp" style="font-size:24px">Elfogytak a mondatok! 🎉</div></div>' : ''}
+    <div class="card list"><h3>Ki ivott legtöbbet</h3>${statsRows(rows)}</div>
+    <div class="card orange center"><div class="disp blink" style="font-size:24px">🔒 A szoba <span data-cd data-end="${r.phaseAt + END_GRACE}">0:20</span> múlva bezár</div><div style="font-size:14px">A szoba adatai törlődnek az adatbázisból.</div></div>
+    <button class="btn" id="leave">🏠 Főoldal</button>`;
+}
+function vClosed(){
+  const rows = S.snap || [];
+  return `<div class="logo disp" style="font-size:44px">🔒 SZOBA BEZÁRT</div>
+    <div class="card center"><div class="disp" style="font-size:24px">${S.closed === 'host' ? 'A játék véget ért.' : '15 perc inaktivitás miatt a szoba bezárt.'}</div>
+      <div style="font-size:14px;margin-top:4px">A szoba és minden adata törölve lett.</div></div>
+    ${rows.length ? `<div class="card list"><h3>Végeredmény – ki ivott legtöbbet</h3>${statsRows(rows)}</div>` : ''}
+    <button class="btn green big" id="home">🏠 Főoldal</button>`;
+}
+
+/* ---------- Eseménykötések ---------- */
+function bind(){
+  const s = $('#screen');
+  s.querySelectorAll('[data-a]').forEach(b => b.onclick = () => answer(b.dataset.a));
+  s.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => toggleLevel(b.dataset.lv));
+  s.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+  s.querySelectorAll('.emojis [data-e]').forEach(b => b.onclick = () => { S.name = $('#name').value; S.emoji = b.dataset.e; dirty(); });
+  const on = (id, fn) => { const e = $(id); if (e) e.onclick = fn; };
+  on('#home', () => { location.href = '../'; }); on('#start', hostStart); on('#leave', leave);
+  on('#nextq', () => { touch(true); nextRound(); });
+  on('#hskip', () => { touch(true); nextRound(); });
+  on('#copy', () => { navigator.clipboard?.writeText(location.origin + location.pathname + '?room=' + S.room); });
+  on('#new', () => { if (!takeProfile()) return; S.pid = S.pid || newPid(); createRoom(); });
+  on('#joinb', () => { if (!takeProfile()) return; joinRoom($('#code').value); });
+}
+function takeProfile(){
+  S.name = ($('#name').value || '').trim();
+  if (!S.name){ S.err = 'Adj meg egy becenevet!'; dirty(); return false; }
+  S.err = ''; S.pid = S.pid || newPid(); return true;
+}
+const newPid = () => { const p = JSON.parse(localStorage.getItem('korty_profile') || 'null'); return p?.pid || 'p' + rndSeed().slice(0, 8); };
+
+/* ---------- Fő ciklus ---------- */
+function loop(){
+  document.querySelectorAll('[data-timer]').forEach(e => {
+    const end = +e.dataset.end, dur = +e.dataset.dur, left = Math.max(0, end - DB.now());
+    e.style.width = (left / dur * 100) + '%';
+  });
+  document.querySelectorAll('[data-cd]').forEach(e => {
+    const sec = Math.ceil(Math.max(0, +e.dataset.end - DB.now()) / 1000);
+    e.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+    e.parentElement.classList.toggle('late', sec <= 10);
+  });
+  requestAnimationFrame(loop);
+}
+setInterval(() => { if (S.room && !S.closed){ idleCheck(); hostTick(); } }, 250);
+
+(async function boot(){
+  if (FIREBASE_CONFIG){ try { DB = await makeFirebase(FIREBASE_CONFIG); } catch (e){ console.error(e); S.err = 'Firebase hiba, demó módra váltottam.'; DB = Local; } }
+  const _set = DB.set.bind(DB), _upd = DB.update.bind(DB), blocked = p => S.closed && S.room && p.startsWith('rooms/' + S.room);
+  DB.set = (p, v) => blocked(p) ? Promise.resolve() : _set(p, v);
+  DB.update = (p, m) => blocked(p) ? Promise.resolve() : _upd(p, m);
+  loadText().then(() => { ensureDeck(); dirty(); }).catch(e => { console.error(e); S.textErr = String(e.message || e); dirty(); });
+  sweepHosted();
+  const last = JSON.parse(localStorage.getItem('korty_last_enm') || 'null'), prof = JSON.parse(localStorage.getItem('korty_profile') || 'null');
+  const q = new URLSearchParams(location.search).get('room');
+  let entered = false;
+  if (last && prof && (!q || q.toUpperCase() === last.room)){
+    const m = await DB.get(`rooms/${last.room}/meta`);
+    if (m && expired(m)){ await closeRoomNow(last.room); localStorage.removeItem('korty_last_enm'); }
+    else if (m && m.game === GAME && await DB.get(`rooms/${last.room}/players/${last.pid}`)){
+      S.pid = prof.pid; S.name = prof.name; S.emoji = prof.emoji; await enter(last.room); entered = true;
+    }
+  }
+  if (!entered) render();
+  loop();
+})();
+
+</script>
+</body>
+</html>

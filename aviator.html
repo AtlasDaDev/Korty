@@ -261,6 +261,7 @@ async function joinRoom(code){
   if (code.length !== 4){ S.err = 'A szobakód 4 karakter.'; return dirty(); }
   const meta = await DB.get(`rooms/${code}/meta`);
   if (!meta){ S.err = 'Nincs ilyen szoba.'; return dirty(); }
+  if (meta.game && meta.game !== 'aviator'){ S.err = 'Ez egy másik játék szobakódja – válaszd a megfelelő játékot a játékválasztóban.'; return dirty(); }
   if (expired(meta)){ await closeRoomNow(code); S.err = 'A szoba lejárt (15 perc inaktivitás után bezárt).'; return dirty(); }
   if ((await DB.get(`rooms/${code}/round/phase`)) === 'ended'){ S.err = 'Ez a játék már véget ért.'; return dirty(); }
   enter(code);

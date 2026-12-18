@@ -30,6 +30,7 @@ h1,h2,h3,.disp{font-family:var(--font-display);font-weight:400;letter-spacing:.5
 .game .pill{position:absolute;top:-12px;right:14px;background:var(--pink);color:#fff;font-family:var(--font-display);border:var(--b) solid var(--ink);border-radius:99px;padding:2px 12px;font-size:15px;box-shadow:2px 2px 0 var(--ink)}
 .game.aviator{background:var(--blue)}
 .game.imposztor{background:var(--pink)}
+.game.enm{background:var(--green)}
 .game.soon{background:#fff;opacity:.75;cursor:default;pointer-events:none;border-style:dashed}
 .game.soon .go{background:#ddd}
 .resume{background:var(--orange)}
@@ -51,6 +52,14 @@ h1,h2,h3,.disp{font-family:var(--font-display);font-weight:400;letter-spacing:.5
     <span class="go">Játék ›</span>
   </a>
 
+  <a class="game enm" href="enm/">
+    <span class="pill">TÖBB TELEFON</span>
+    <div class="ico">🙈</div>
+    <h2 class="disp">ÉN MÉG SOHA</h2>
+    <p>Végtelen kérdéssor négy szinten: bemelegítés, pimasz, merész, tabu. Titkos válasz, egyszerre felfedés – ki iszik?</p>
+    <span class="go">Játék ›</span>
+  </a>
+
   <a class="game imposztor" href="imposztor/">
     <span class="pill">1 TELEFON</span>
     <div class="ico">🕵️</div>
@@ -64,13 +73,17 @@ h1,h2,h3,.disp{font-family:var(--font-display);font-weight:400;letter-spacing:.5
 <script>
 // Ha van félbehagyott aviator-szoba ezen a telefonon, felkínáljuk a visszalépést.
 try{
-  const last=JSON.parse(localStorage.getItem('korty_last')||'null');
-  if(last&&last.room){
-    document.getElementById('resume').innerHTML=
-      `<a class="game resume" href="aviator.html?room=${encodeURIComponent(last.room)}" style="transform:rotate(0)">
+  const defs=[['korty_last','aviator.html','Aviator'],['korty_last_enm','enm/','Én még soha']];
+  let html='';
+  for(const [key,href,label] of defs){
+    const last=JSON.parse(localStorage.getItem(key)||'null');
+    if(last&&last.room){
+      html+=`<a class="game resume" href="${href}?room=${encodeURIComponent(last.room)}" style="transform:rotate(0)">
          <div class="disp" style="font-size:26px">↩️ Vissza a szobába: ${String(last.room).replace(/[^A-Z0-9]/gi,'')}</div>
-         <p style="margin:4px 0 0">Aviator – folytatod, ahol abbahagytad.</p></a>`;
+         <p style="margin:4px 0 0">${label} – folytatod, ahol abbahagytad.</p></a>`;
+    }
   }
+  document.getElementById('resume').innerHTML=html;
 }catch(e){}
 </script>
 </body>
